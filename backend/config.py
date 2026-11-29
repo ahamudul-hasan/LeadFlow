@@ -1,0 +1,40 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parent
+ROOT_DIR = BASE_DIR.parent
+load_dotenv(ROOT_DIR / ".env")
+
+
+def _sqlalchemy_uri(raw_url: str) -> str:
+    """Ensure SQLAlchemy uses the installed psycopg v3 driver."""
+    if raw_url.startswith("postgresql://"):
+        return raw_url.replace("postgresql://", "postgresql+psycopg://", 1)
+    if raw_url.startswith("postgres://"):
+        return raw_url.replace("postgres://", "postgresql+psycopg://", 1)
+    return raw_url
+
+
+class Config:
+    SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-change-me")
+    SQLALCHEMY_DATABASE_URI = _sqlalchemy_uri(os.getenv("DATABASE_URL", ""))
+    DIRECT_DATABASE_URL = os.getenv("DIRECT_DATABASE_URL", "")
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        "pool_pre_ping": True,
+        "pool_recycle": 300,
+        "connect_args": {"connect_timeout": 10},
+    }
+    CORS_ORIGINS = [
+        origin.strip()
+        for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+        if origin.strip()
+    ]
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+    GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    EMBEDDING_MODEL = os.getenv(
+        "EMBEDDING_MODEL",
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    )
+    FAISS_INDEX_PATH = str((BASE_DIR / os.getenv("FAISS_INDEX_PATH", "../knowledge_base/faiss_index")).resolve())
