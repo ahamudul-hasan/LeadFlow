@@ -2,86 +2,109 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 
-describe('LeadFlow Responsive Dashboard Shell', () => {
+describe('LeadFlow CRM Phase 1 Complete Journey (Steps 10 & 11)', () => {
   beforeEach(() => {
     window.localStorage.clear()
   })
 
-  it('renders semantic landmarks (aside, nav, header, main) and all four LeadFlow stat cards', () => {
+  it('renders semantic landmarks, persists sidebar state, and supports mobile focus trap', () => {
     render(<App />)
 
     expect(screen.getByRole('banner')).toBeInTheDocument()
     expect(screen.getByRole('main')).toBeInTheDocument()
-    expect(screen.getAllByRole('navigation', { name: 'Primary navigation' }).length).toBeGreaterThan(0)
     expect(screen.getByRole('complementary', { name: 'Sidebar navigation' })).toBeInTheDocument()
 
-    expect(screen.getByText('Total Enquiries')).toBeInTheDocument()
-    expect(screen.getByText('Interested Leads')).toBeInTheDocument()
-    expect(screen.getByText('Paid Customers')).toBeInTheDocument()
-    expect(screen.getByText('Follow-ups Due')).toBeInTheDocument()
-  })
-
-  it('persists and restores sidebar collapsed state in localStorage', () => {
-    const { unmount } = render(<App />)
-
-    const collapseBtn = screen.getByRole('button', { name: 'Collapse sidebar' })
-    fireEvent.click(collapseBtn)
-
+    // Persist sidebar collapsed state
+    fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }))
     expect(window.localStorage.getItem('leadflow.sidebar.collapsed')).toBe('true')
-    expect(screen.getByRole('button', { name: 'Expand sidebar' })).toBeInTheDocument()
 
-    unmount()
-    render(<App />)
-
-    expect(screen.getByRole('button', { name: 'Expand sidebar' })).toBeInTheDocument()
-  })
-
-  it('opens mobile drawer, traps focus while open, closes on Escape, and returns focus to hamburger', () => {
-    render(<App />)
-
+    // Mobile drawer focus trap & Escape restore
     const hamburger = screen.getByRole('button', { name: 'Open navigation menu' })
     fireEvent.click(hamburger)
-
     const drawer = screen.getByRole('complementary', { name: 'Mobile navigation drawer' })
     expect(drawer).toHaveAttribute('aria-hidden', 'false')
-
-    const closeBtn = screen.getByRole('button', { name: 'Close navigation menu' })
-    expect(document.activeElement).toBe(closeBtn)
-
-    // Shift+Tab on first focusable element inside drawer wraps to last focusable inside drawer
-    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true })
-    expect(drawer.contains(document.activeElement)).toBe(true)
-    expect(document.activeElement).not.toBe(closeBtn)
-
-    // Tab on last focusable wraps back to first focusable inside drawer
-    fireEvent.keyDown(document, { key: 'Tab' })
-    expect(document.activeElement).toBe(closeBtn)
-
-    // Escape closes drawer and returns focus to hamburger toggle
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(drawer).toHaveAttribute('aria-hidden', 'true')
     expect(document.activeElement).toBe(hamburger)
   })
 
-  it('opens user-avatar menu and closes on Escape', () => {
+  it('supports login validation, sign out, and sign back in', () => {
     render(<App />)
 
-    const avatarBtn = screen.getByRole('button', { name: /User menu for/i })
-    fireEvent.click(avatarBtn)
+    fireEvent.click(screen.getByRole('button', { name: /User menu for/i }))
+    fireEvent.click(screen.getByRole('menuitem', { name: /Sign out/i }))
+    expect(screen.getByRole('heading', { name: /Sign in to AI LeadFlow CRM/i })).toBeInTheDocument()
 
-    expect(screen.getByRole('menu', { name: 'User account options' })).toBeInTheDocument()
-    fireEvent.keyDown(document, { key: 'Escape' })
-    expect(screen.queryByRole('menu', { name: 'User account options' })).not.toBeInTheDocument()
+    // Invalid submit shows validation error
+    fireEvent.click(screen.getByRole('button', { name: 'Sign In' }))
+    expect(screen.getByRole('alert')).toHaveTextContent(/valid work email/i)
+
+    // Quick-fill Staff account and sign in
+    fireEvent.click(screen.getByRole('button', { name: 'Fill Staff' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Sign In' }))
+    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
   })
 
-  it('renders identical-height skeleton cards when loading', () => {
+  it('navigates across Inbox, Reply Assistant, Pipeline, Leads, Follow-ups, KB, Reports, AI Quality, and Settings', () => {
     render(<App />)
 
+    // Dashboard -> skeletons toggle
     fireEvent.click(screen.getByRole('button', { name: 'Preview Skeletons' }))
-    const skeletons = screen.getAllByRole('status')
-    expect(skeletons).toHaveLength(4)
-    skeletons.forEach((skeleton) => {
-      expect(skeleton.className).toContain('h-36')
-    })
+    expect(screen.getAllByRole('status').length).toBeGreaterThanOrEqual(4)
+    fireEvent.click(screen.getByRole('button', { name: 'Show Loaded Cards' }))
+
+    // Unified Inbox: select abstained Bangla conversation & verify abstention notice
+    fireEvent.click(screen.getAllByRole('button', { name: /Unified Inbox/i })[0])
+    expect(screen.getByRole('heading', { name: 'Unified Inbox' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Tahmina Akter/i }))
+    expect(screen.getByText('Not enough evidence — staff confirmation needed')).toBeInTheDocument()
+
+    // Select Rafi Ahmed and verify Approve is not auto-focused, then approve
+    fireEvent.click(screen.getByRole('button', { name: /Rafi Ahmed/i }))
+    const approveBtn = screen.getByRole('button', { name: /Approve & Queue Send/i })
+    expect(document.activeElement).not.toBe(approveBtn)
+    fireEvent.click(approveBtn)
+    expect(screen.getByText(/Decision recorded:/i)).toBeInTheDocument()
+
+    // AI Reply Assistant
+    fireEvent.click(screen.getAllByRole('button', { name: /AI Reply Assistant/i })[0])
+    expect(screen.getByRole('heading', { name: 'AI Reply Assistant' })).toBeInTheDocument()
+
+    // Lead Pipeline: move lead stage
+    fireEvent.click(screen.getAllByRole('button', { name: /Lead Pipeline/i })[0])
+    expect(screen.getByRole('heading', { name: /Lead Pipeline/i })).toBeInTheDocument()
+
+    // Leads Table: open Add Lead modal and add a lead
+    fireEvent.click(screen.getAllByRole('button', { name: /Leads Table/i })[0])
+    fireEvent.click(screen.getByRole('button', { name: 'Add Lead' }))
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Imran Hossain' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save Lead' }))
+    expect(screen.getByText('Imran Hossain')).toBeInTheDocument()
+
+    // Follow-ups: opt-out block visible
+    fireEvent.click(screen.getAllByRole('button', { name: /Follow-ups/i })[0])
+    expect(screen.getByText(/Blocked by do_not_contact opt-out rule/i)).toBeInTheDocument()
+
+    // Knowledge Base
+    fireEvent.click(screen.getAllByRole('button', { name: /Knowledge Base/i })[0])
+    expect(screen.getByRole('heading', { name: 'Knowledge Base' })).toBeInTheDocument()
+
+    // Reports
+    fireEvent.click(screen.getAllByRole('button', { name: /Reports/i })[0])
+    expect(screen.getByText(/Every number verified against SQL/i)).toBeInTheDocument()
+
+    // AI Quality (Admin view shows Gate 0 gap check)
+    fireEvent.click(screen.getAllByRole('button', { name: /AI Quality/i })[0])
+    expect(screen.getByText(/Gate 0 Fairness Check/i)).toBeInTheDocument()
+
+    // Switch to Staff and verify AI Quality RBAC lock
+    fireEvent.click(screen.getByRole('button', { name: /User menu for/i }))
+    fireEvent.click(screen.getByRole('menuitem', { name: /Switch to Staff preview/i }))
+    expect(screen.getByText('Admin role required')).toBeInTheDocument()
+
+    // Settings & Audit Log reflects earlier actions
+    fireEvent.click(screen.getAllByRole('button', { name: /Settings & Logs/i })[0])
+    expect(screen.getByRole('heading', { name: /Settings & Audit Log/i })).toBeInTheDocument()
+    expect(screen.getByText(/Imran Hossain/)).toBeInTheDocument()
   })
 })

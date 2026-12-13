@@ -6,3 +6,5 @@
 - **Step 3 — Risk Register:** [risk_register.md](file:///c:/Work/Projects/LeadFlow/docs/risk_register.md)
 - **Step 4 — Data & Privacy Policy:** [data_policy.md](file:///c:/Work/Projects/LeadFlow/docs/data_policy.md)
 - **Step 4 / Gate 0 — Architecture & Fairness Decisions:** [decision_log.md](file:///c:/Work/Projects/LeadFlow/docs/decision_log.md)
+- **Step 7 — Visual Direction:** [visual_direction.md](file:///c:/Work/Projects/LeadFlow/docs/visual_direction.md)
+- **Step 11 — Phase 1 Design Review:** [phase1_design_review.md](file:///c:/Work/Projects/LeadFlow/docs/phase1_design_review.md)

@@ -306,10 +306,10 @@ Check:
 
 ### ✅ Responsible AI Gate 1
 
-- [ ] The complete user journey can be demonstrated without a backend.
-- [ ] Every AI output on screen is labelled and has visible evidence, reasons, or an abstention state. **[T]**
-- [ ] Every AI output can be corrected, overridden or rejected by staff. **[A] [S]**
-- [ ] Bangla, Banglish and English display correctly. **[F]**
+- [x] The complete user journey can be demonstrated without a backend.
+- [x] Every AI output on screen is labelled and has visible evidence, reasons, or an abstention state. **[T]**
+- [x] Every AI output can be corrected, overridden or rejected by staff. **[A] [S]**
+- [x] Bangla, Banglish and English display correctly. **[F]**
 - [ ] The design is approved.
 
 ---

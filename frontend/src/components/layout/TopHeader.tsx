@@ -9,6 +9,8 @@ export interface TopHeaderProps {
   hamburgerRef: React.RefObject<HTMLButtonElement | null>
   mobileMenuOpen: boolean
   user: UserProfile
+  onSwitchRole?: (role: 'admin' | 'staff') => void
+  onLogout?: () => void
 }
 
 export function TopHeader({
@@ -18,6 +20,8 @@ export function TopHeader({
   hamburgerRef,
   mobileMenuOpen,
   user,
+  onSwitchRole,
+  onLogout,
 }: TopHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuContainerRef = useRef<HTMLDivElement>(null)
@@ -130,26 +134,35 @@ export function TopHeader({
             <button
               type="button"
               role="menuitem"
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                onSwitchRole?.('admin')
+                setMenuOpen(false)
+              }}
               className="w-full px-3.5 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 focus-visible:outline-none focus-visible:bg-indigo-50 focus-visible:text-indigo-700"
             >
               <Shield className="h-4 w-4 text-slate-400" aria-hidden="true" />
-              Role: {user.role}
+              Switch to Admin preview
             </button>
             <button
               type="button"
               role="menuitem"
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                onSwitchRole?.('staff')
+                setMenuOpen(false)
+              }}
               className="w-full px-3.5 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 focus-visible:outline-none focus-visible:bg-indigo-50 focus-visible:text-indigo-700"
             >
               <Settings className="h-4 w-4 text-slate-400" aria-hidden="true" />
-              Preferences
+              Switch to Staff preview
             </button>
             <div className="my-1 border-t border-slate-100" />
             <button
               type="button"
               role="menuitem"
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                setMenuOpen(false)
+                onLogout?.()
+              }}
               className="w-full px-3.5 py-2 text-left text-sm text-rose-700 hover:bg-rose-50 flex items-center gap-2.5 focus-visible:outline-none focus-visible:bg-rose-50"
             >
               <LogOut className="h-4 w-4 text-rose-500" aria-hidden="true" />
