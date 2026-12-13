@@ -1,8 +1,26 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Inter", "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-brand: #4f46e5;
+}
+
 @layer base {
+  html,
   body {
-    font-family: "Inter", "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
     line-height: 1.6;
   }
+}
+
+.bangla-prose {
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
