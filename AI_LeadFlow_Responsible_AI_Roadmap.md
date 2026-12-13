@@ -189,11 +189,11 @@ You will test the AI many times; build the test data now.
 
 ### ✅ Responsible AI Gate 0
 
-- [ ] AI boundaries written and agreed.
-- [ ] Risk register has at least 9 risks, each with a mitigation and a test location.
-- [ ] Data policy written; LLM provider terms checked.
-- [ ] Evaluation dataset exists with a locked test set and counterfactual triples.
-- [ ] Fairness target defined (for example: "accuracy gap between any two languages must stay within X percentage points"). Choose X now, before you see results.
+- [x] AI boundaries written and agreed.
+- [x] Risk register has at least 9 risks, each with a mitigation and a test location.
+- [x] Data policy written; LLM provider terms checked.
+- [x] Evaluation dataset exists with a locked test set and counterfactual triples.
+- [x] Fairness target defined (for example: "accuracy gap between any two languages must stay within X percentage points"). Choose X now, before you see results.
 
 ---
 
