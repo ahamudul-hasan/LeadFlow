@@ -17,6 +17,8 @@ def _sqlalchemy_uri(raw_url: str) -> str:
 
 
 class Config:
+    ENV_NAME = os.getenv("FLASK_ENV", "development")
+    LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-change-me")
     SQLALCHEMY_DATABASE_URI = _sqlalchemy_uri(os.getenv("DATABASE_URL", ""))
     DIRECT_DATABASE_URL = os.getenv("DIRECT_DATABASE_URL", "")
@@ -37,4 +39,11 @@ class Config:
         "EMBEDDING_MODEL",
         "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
     )
-    FAISS_INDEX_PATH = str((BASE_DIR / os.getenv("FAISS_INDEX_PATH", "../knowledge_base/faiss_index")).resolve())
+    FAISS_INDEX_PATH = str(
+        (BASE_DIR / os.getenv("FAISS_INDEX_PATH", "../knowledge_base/faiss_index")).resolve()
+    )
+
+
+class TestingConfig(Config):
+    TESTING = True
+    ENV_NAME = "testing"
