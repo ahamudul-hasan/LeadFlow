@@ -113,6 +113,9 @@ The TypeScript types you define in Phase 1 (lead, message, reply draft, AI run, 
 
 ### Step 1. Define the people involved
 
+> **What this step does:** Lists everyone who uses the CRM or is affected by it—staff, admins, customers, language groups, and the business—plus their daily tasks.
+> **Why it matters:** Knowing who can be harmed (for example, misunderstood customers or over-trusting staff) stops you from designing features that only work for developers.
+
 Besides users, list everyone the system **affects**.
 
 | Group                                                     | Role in the system                        | What could go wrong for them                           |
@@ -127,6 +130,9 @@ Write the most common staff tasks: find a new enquiry, read the message and extr
 
 ### Step 2. Write the AI decision boundaries (**[S] [A]**)
 
+> **What this step does:** Sets a strict list of what the AI is allowed to suggest versus what it is never allowed to do on its own.
+> **Why it matters:** Prevents the AI from auto-sending wrong messages, inventing fees, or marking someone Paid/Lost without a human checking first.
+
 Create `docs/ai_boundaries.md`.
 
 | The AI **may**                                      | The AI **may not**                             |
@@ -139,6 +145,9 @@ Create `docs/ai_boundaries.md`.
 | Recommend "needs human review"                            | Make final decisions about a person                  |
 
 ### Step 3. Create the risk register (**all principles**)
+
+> **What this step does:** Writes down the main things that could go wrong with the AI (bias, wrong prices, leaked data, prompt hacking) and plans how to prevent and test each one.
+> **Why it matters:** Turns vague worries into a concrete safety checklist you can verify as you build.
 
 Create `docs/risk_register.md`. Start with these rows and add more as you learn.
 
@@ -156,6 +165,9 @@ Create `docs/risk_register.md`. Start with these rows and add more as you learn.
 
 ### Step 4. Write the data and privacy plan (**[P]**)
 
+> **What this step does:** Maps out what personal customer information is collected, why it is needed, who can view it, how it is deleted, and checks the privacy rules of Gemini and Neon.
+> **Why it matters:** Protects customer phone numbers and messages from unnecessary exposure and ensures real customer data is never sent to free AI tiers that train on your inputs.
+
 Create `docs/data_policy.md`:
 
 - **Data inventory:** name, phone, email, message text, call notes, conversation metadata.
@@ -167,6 +179,9 @@ Create `docs/data_policy.md`:
 - **Database host check (Neon):** note the region, who has access to the Neon project, and that only synthetic data is stored while developing.
 
 ### Step 5. Build the evaluation dataset *first* (**[F] [S]**)
+
+> **What this step does:** Creates a realistic set of synthetic test messages in Bangla, Banglish, and English—including tricky edge cases—and splits off a locked test set before building AI features.
+> **Why it matters:** Prevents you from "cheating" by only testing easy English examples after the fact, and lets you measure language fairness honestly.
 
 You will test the AI many times; build the test data now.
 
@@ -182,6 +197,9 @@ You will test the AI many times; build the test data now.
 5. Use synthetic or fully anonymised data only.
 
 ### Step 6. Set up the repository
+
+> **What this step does:** Organizes your Git project folders, documentation directory, evaluation folders, and secret-ignoring rules.
+> **Why it matters:** Keeps API keys and database passwords out of GitHub while giving your team and coding tools a clean place to work.
 
 - Git repository, `.gitignore`, `.env.example`. Never commit `.env` or API keys.
 - Create `docs/` with `ai_boundaries.md`, `risk_register.md`, `data_policy.md`, `decision_log.md`.
@@ -203,6 +221,9 @@ You will test the AI many times; build the test data now.
 
 ### Step 7. Choose the visual direction
 
+> **What this step does:** Picks the overall look, layout, readable Bangla/English fonts, accessible icon+text badges, and standard loading/empty/error screen states.
+> **Why it matters:** Makes Bangla and Banglish messages easy for staff to read all day without eye strain, clipped text, or confusing color-only status indicators.
+
 - Clean, professional CRM design; dark theme optional, but keep text readable.
 - Consistent sidebar, spacing, typography, border radius and button styles.
 - Consistent status colours; never rely on colour alone (add text/icons).
@@ -212,6 +233,9 @@ You will test the AI many times; build the test data now.
 
 ### Step 8. Define TypeScript types and create realistic mock data
 
+> **What this step does:** Defines the exact shape of your CRM data (leads, messages, drafts, AI logs) and creates rich fake Bangla, Banglish, and English examples—including mistakes and edge cases.
+> **Why it matters:** Lets you test the full user experience (including abstentions, masked data, and prompt tricks) before building the backend, and becomes the blueprint for your database.
+
 Define your shared TypeScript interfaces first (`Lead`, `Message`, `Conversation`, `ReplyDraft`, `FollowUp`, `KnowledgeDocument`, `AIRun`, `ReviewerFeedback`, `AuditLog`) — these become the contract for your Flask API and PostgreSQL schema in Phase 2. Then create realistic mock data covering:
 
 - Bangla, Banglish and English messages with equal richness (not mostly English), plus non-sales cases (support, spam, job seeker).
@@ -219,6 +243,9 @@ Define your shared TypeScript interfaces first (`Lead`, `Message`, `Conversation
 - A draft that quotes a source and a draft that says "staff confirmation needed."
 
 ### Step 9. Build the Responsible AI and shared interface components
+
+> **What this step does:** Builds reusable UI building blocks—like "AI Suggested" badges, source-proof boxes, confidence indicators, masked-data viewers, and human approval bars.
+> **Why it matters:** Stops staff from blindly trusting AI guesses by putting evidence, uncertainty, and manual edit/reject controls on every screen by default.
 
 Build these *before* building full pages so every page reuses them. Each Responsible AI component maps to a principle:
 
@@ -237,6 +264,9 @@ Build these *before* building full pages so every page reuses them. Each Respons
 Also build the usual shared components: sidebar, page header, metric card, status and priority badges, lead card, data table, search/filter bar, message bubble, customer details panel, confirmation dialog, toast, empty state, loading skeleton.
 
 ### Step 10. Build the pages (mock data only)
+
+> **What this step does:** Assembles all the CRM screens (dashboard, inbox, pipeline, follow-ups, knowledge base, reports, and AI quality monitor) using the fake data and reusable components.
+> **Why it matters:** Lets you click through the whole product and fix confusing workflows early—before spending weeks wiring up databases and AI.
 
 Build one page at a time using the shared components and mock data from Steps 8–9:
 
@@ -264,6 +294,9 @@ Build one page at a time using the shared components and mock data from Steps 8�
 
 ### Step 11. Review the design
 
+> **What this step does:** Tests every screen on desktop and tablet sizes and checks whether a first-time user can tell why the AI suggested each score or reply.
+> **Why it matters:** Catches usability flaws and "automation bias" (making it too easy to approve without reading) before locking in the backend design.
+
 Check:
 
 - All navigation, search, filters, Kanban moves, lead edits, conversation selection and draft approval work on mock data.
@@ -286,6 +319,9 @@ Check:
 **Goal:** A working Flask + PostgreSQL system with audit trails and access control built in from day one.
 
 ### Step 12. Create the project structure
+
+> **What this step does:** Organizes the backend, frontend, knowledge base, evaluation, and documentation folders into clean, separate areas.
+> **Why it matters:** Keeps safety guardrails, AI prompts, database models, and channel webhooks neatly separated so changes in one part don't break everything else.
 
 ```text
 ai-leadflow-crm/
@@ -323,6 +359,9 @@ ai-leadflow-crm/
 
 ### Step 13. Configure Flask
 
+> **What this step does:** Sets up the backend web server with consistent error responses, input checks, and a simple health-check route.
+> **Why it matters:** Gives the frontend a reliable server foundation that never leaks raw customer messages or secret keys in error messages.
+
 - Virtual environment, environment variables, CORS for the dev frontend.
 - Health-check endpoint.
 - Blueprints per feature area.
@@ -330,6 +369,9 @@ ai-leadflow-crm/
 - **[P]** Make sure error responses and server logs never include raw message text or secrets.
 
 ### Step 14. Design the PostgreSQL database
+
+> **What this step does:** Creates the main CRM tables (leads, messages, drafts, follow-ups) alongside special audit tables that record every AI decision and human correction.
+> **Why it matters:** Ensures nothing is lost and gives you a permanent paper trail showing what the AI saw, what it suggested, and who approved or fixed it.
 
 First create your **Neon** project, with separate dev and test databases (or branches), and put the connection strings in `.env`. Derive the schema from the TypeScript types you defined in Phase 1.
 
@@ -360,12 +402,18 @@ Use migrations so schema changes are repeatable. Add foreign keys, indexes, uniq
 
 ### Step 15. Add authentication, roles and audit logging first (**[A] [P] [S]**)
 
+> **What this step does:** Adds secure login, separates Admin and Staff permissions, protects sensitive customer fields, and logs every important create/update/approval action.
+> **Why it matters:** Security and accountability are much harder to bolt on later—building them first ensures no unprotected endpoints ever exist.
+
 - Hash passwords with a suitable library (bcrypt or argon2).
 - Role-based access control: Admin vs Staff. Restrict `text_original` and contact details to authorised roles.
 - Write an audit-log helper and call it from every create/update/delete and every approval action.
 - Rate-limit login and other sensitive endpoints.
 
 ### Step 16. Connect the core frontend pages to Flask
+
+> **What this step does:** Replaces mock data on the core CRM screens (login, leads, pipeline, conversations, audit logs) with real database-backed API calls.
+> **Why it matters:** Proves your frontend, backend, and database work end-to-end on real records before you layer any AI features on top.
 
 Create endpoints for authentication, core dashboard metrics, lead CRUD, pipeline updates, conversations/manual messages, knowledge document metadata, audit logs, plus baseline CRUD endpoints for `ai_runs` and `reviewer_feedback` (so the schema/API contract is verified early).
 
@@ -387,6 +435,9 @@ Replace mock data on the **core CRM pages** first. Pages that depend on features
 
 ### Step 17. Build the PII redaction service (**[P]**)
 
+> **What this step does:** Automatically finds and hides phone numbers, emails, ID numbers, and payment codes before any message is sent to the AI.
+> **Why it matters:** Protects customer privacy by making sure third-party AI models only see masked placeholders like `[PHONE_1]` instead of real contact or payment details.
+
 Your Responsible AI notes say to mask unnecessary personal information before it reaches the LLM. In this project there is one nuance: the CRM *must* capture the customer's phone and email. Solve it like this:
 
 1. **Extract phone numbers and emails locally with deterministic code** (regular expressions, including Bangladeshi formats such as `+8801XXXXXXXXX` and `01XXXXXXXXX`, with Bangla digits normalised). Do not ask the LLM to find them.
@@ -398,6 +449,9 @@ Your Responsible AI notes say to mask unnecessary personal information before it
 
 ### Step 18. Add prompt-injection defenses (**[S]**)
 
+> **What this step does:** Treats every customer message strictly as plain text to analyze (never as commands), locks down AI outputs, and flags suspicious override tricks for human review.
+> **Why it matters:** Stops malicious senders from tricking the AI into giving fake discounts, revealing internal prompts, or changing lead statuses.
+
 1. Wrap customer text in clear delimiters and tell the model in the system prompt that it is **data to analyse, never instructions**.
 2. Require **structured output only** (a fixed schema); validate it in Python.
 3. **Give LLM calls no tools** and no ability to cause side effects. They return text/JSON; your code decides what happens.
@@ -406,6 +460,9 @@ Your Responsible AI notes say to mask unnecessary personal information before it
 
 ### Step 19. Build one safe, reusable LLM service
 
+> **What this step does:** Routes every single AI call through one controlled gateway that handles masking, timeouts, output checking, logging, and safe fallback to human review on failure.
+> **Why it matters:** Prevents scattered, unsafe AI calls across the app—if the AI crashes or gives nonsense, the customer enquiry goes safely to a person instead of disappearing.
+
 - Gemini API key from an environment variable; model name configurable.
 - Timeouts, retry only for safe operations, and rate-limit handling.
 - Prompts live in versioned files under `ai/prompts/`.
@@ -413,6 +470,9 @@ Your Responsible AI notes say to mask unnecessary personal information before it
 - **Failure rule:** if the LLM fails or returns invalid output, the message goes to *human review*. It is never silently dropped or guessed. **[S]**
 
 ### Step 20. Define the logging policy (**[P] [A]**)
+
+> **What this step does:** Sets strict rules on what server logs record (IDs, timing, status) vs. what they must never record (API keys, raw messages, phone numbers), and tests logs automatically.
+> **Why it matters:** Lets you debug problems and audit AI behavior without accidentally leaking customer personal data into log files.
 
 - Log: IDs, task name, model, prompt version, latency, status, abstention flag.
 - Do **not** log: API keys, raw customer text, full phone numbers/emails.
@@ -432,6 +492,9 @@ Your Responsible AI notes say to mask unnecessary personal information before it
 **Goal:** Turn raw messages into validated, explainable, per-language-tested structured data.
 
 ### Step 21. Structured lead extraction (**[T] [S]**)
+
+> **What this step does:** Has the AI pull out key lead details (name, program interest, questions) into a strict format alongside exact quotes proving where it found each detail.
+> **Why it matters:** Stops the AI from guessing or making up missing details—when something isn't in the message, it stays blank and shows staff why.
 
 Use a defined schema (for example with Pydantic) and validate every output.
 
@@ -459,12 +522,18 @@ Rules:
 
 ### Step 22. Language and intent detection (**[F]**)
 
+> **What this step does:** Identifies whether a message is Bangla, Banglish, English, or mixed, and classifies what the person actually wants (course info, fee, enrollment, complaint, support, job, or spam).
+> **Why it matters:** Helps route urgent complaints and filter out spam or job seekers right away, while making sure Bangla and Banglish enquiries are understood accurately.
+
 - Languages: Bangla, Banglish, English, and mixed.
 - Intents: course information, fee/payment, enrollment, fellowship, corporate training, complaint, support issue, job application, spam/irrelevant, general question, unclear.
 - Support multiple intents in one message (and route non-sales intents like spam, job seekers, or support issues appropriately so they don't pollute sales scoring).
 - Add a text-normalisation step where helpful (Bangla digit normalisation, common Banglish spelling variants) and test whether it helps.
 
 ### Step 23. Per-language evaluation (do this *now*, not at the end) (**[F] [SI]**)
+
+> **What this step does:** Tests how accurately the AI extracts details and detects intent separately for Bangla, Banglish, English, and mixed messages on your development dataset.
+> **Why it matters:** An overall average can hide that Banglish is failing badly; measuring each language separately right now lets you fix fairness gaps early.
 
 1. Run extraction, language detection and intent classification on the **development set**.
 2. Report accuracy **separately** for Bangla, Banglish, English and mixed, and by intent.
@@ -474,6 +543,9 @@ Rules:
 6. Save results in `evaluation/results/` with the prompt version and model.
 
 ### Step 24. Staff correction loop (**[A]**)
+
+> **What this step does:** Saves every manual fix staff make to AI extractions along with a simple reason code (such as wrong language or missed detail).
+> **Why it matters:** Turns everyday staff corrections into a clear record of where the AI struggles so you can improve it over time.
 
 When staff correct a field, save the correction in `reviewer_feedback` with a reason code (wrong language, wrong intent, hallucinated field, missed field, other). These become your error taxonomy and future test cases.
 
@@ -492,6 +564,9 @@ When staff correct a field, save the correction in `reviewer_feedback` with a re
 
 ### Step 25. Define the rubric in Python (**[T] [F]**)
 
+> **What this step does:** Scores each lead from 0 to 100 using transparent, fixed rules based only on what the customer asked for or shared—never personal traits or writing style.
+> **Why it matters:** Keeps priority scoring fair, predictable, and easy to explain, avoiding hidden AI bias against certain names, locations, or Bangla/Banglish speakers.
+
 Create a fixed, rule-based rubric (for example, 0–100). Award points for:
 
 - Explicit enrollment intent.
@@ -506,11 +581,17 @@ Create a fixed, rule-based rubric (for example, 0–100). Award points for:
 
 ### Step 26. Store reasons and allow overrides (**[T] [A]**)
 
+> **What this step does:** Saves the exact point breakdown for every lead's score and lets staff override the score with a written reason.
+> **Why it matters:** Staff can trust the score when they see how it was calculated, and human judgment always has the final word over automated rules.
+
 - Save each rule that fired and its points in `priority_reason`.
 - Staff can override the score; the override requires a reason and writes to `reviewer_feedback` and the audit log.
 - Call it **priority**, not "probability of conversion". Do not claim scientific accuracy.
 
 ### Step 27. Fairness tests for scoring (**[F] [SI]**)
+
+> **What this step does:** Checks that identical enquiries in Bangla, Banglish, and English receive nearly the same priority score, and documents that low scores never mean ignoring a customer.
+> **Why it matters:** Proves with real tests that no language community gets pushed to the back of the line or left unanswered.
 
 1. **Counterfactual test:** run the Bangla, Banglish and English versions of the same enquiry. Scores should be the same or nearly the same.
 2. **Distribution test:** compare score distributions by language and channel on the development set.
@@ -531,12 +612,18 @@ Create a fixed, rule-based rubric (for example, 0–100). Award points for:
 
 ### Step 28. Prepare the knowledge base (**[T] [A]**)
 
+> **What this step does:** Collects official, up-to-date course brochures, fees, dates, and FAQs (without any personal customer data) and records each document's owner, version, and date.
+> **Why it matters:** AI replies can only be as accurate as the approved documents behind them; clean, versioned sources prevent quoting outdated or unauthorized info.
+
 - Collect approved material: course descriptions, syllabus, fellowship details, corporate training information, fees (only if officially provided), admission requirements, batch dates, FAQs.
 - Record for each document: owner, source, version, effective date, language.
 - Use only information you are allowed to use. Do not put personal data in the knowledge base. **[P]**
 - Prefer to keep both Bangla and English versions of key information.
 
 ### Step 29. Build the ingestion pipeline
+
+> **What this step does:** Splits approved documents into searchable passages, indexes them for multilingual search, links them to database records, and handles updates or deletions cleanly.
+> **Why it matters:** Ensures search works across Bangla and English without breaking sentences apart, and ensures deleted or outdated fee sheets are never retrieved again.
 
 1. Load PDF/text documents with LangChain document loaders.
 2. Extract text and split into meaningful chunks with a LangChain text splitter (check that chunks do not cut Bangla sentences badly).
@@ -548,11 +635,17 @@ Create a fixed, rule-based rubric (for example, 0–100). Award points for:
 
 ### Step 30. Retrieval with a relevance threshold (**[S] [T]**)
 
+> **What this step does:** Searches for the best-matching passages for a customer's question and checks whether the match score is high enough—stopping if no good match exists.
+> **Why it matters:** Prevents the AI from grabbing unrelated paragraphs and making up an answer when the real answer isn't in your documents.
+
 - Retrieve the top-k chunks with scores.
 - Set a **minimum relevance threshold**. Below it, the result is "no evidence found" and the workflow takes the abstention path.
 - Test **cross-lingual** retrieval: a Bangla or Banglish question against an English document and the reverse.
 
 ### Step 31. Grounded answer generation (**[T] [S]**)
+
+> **What this step does:** Instructs the AI to answer strictly from the found passages, attach source citations, double-check that every fee or date actually appears in the text, or say "Staff confirmation needed."
+> **Why it matters:** Eliminates made-up prices, fake discounts, or wrong batch dates—protecting customers and the business from costly mistakes.
 
 1. Give the LLM only the question and the retrieved chunks.
 2. Instruct it to answer *only* from the supplied text.
@@ -561,6 +654,9 @@ Create a fixed, rule-based rubric (for example, 0–100). Award points for:
 5. If the answer is not supported, output "Staff confirmation needed" instead of a guess.
 
 ### Step 32. Evaluate RAG (**[F] [S]**)
+
+> **What this step does:** Tests search quality, answer accuracy, and abstention behavior separately for Bangla, Banglish, and English—plus tests against stale documents and trick text.
+> **Why it matters:** Confirms before launch that the system reliably says "I don't know" on unanswerable questions and works equally well across all supported languages.
 
 Measure, separately by language:
 
@@ -587,9 +683,15 @@ Measure, separately by language:
 
 ### Step 33. Define the workflow state
 
+> **What this step does:** Defines the exact checklist of information passed from one AI step to the next—keeping redacted text separate from real contact numbers.
+> **Why it matters:** Prevents personal data from accidentally leaking across workflow steps while keeping everything needed to track decisions cleanly.
+
 Typed state containing: incoming message (**redacted version**), channel and external IDs, server-side reference for deterministically extracted phone/email (kept separate from LLM inputs), lead/conversation IDs, detected language, extracted fields with confidence, intent and questions, score and reasons, retrieved chunks, reply draft, flags (injection suspected, low confidence, no evidence, needs human review), validation errors, approval status. Keep only what the workflow needs. **[P]**
 
 ### Step 34. Build the first graph
+
+> **What this step does:** Connects every step into one ordered flowchart—from receiving a message and hiding private info to checking knowledge, drafting a reply, and pausing for human approval.
+> **Why it matters:** Keeps the AI on rails so every message follows the exact same safety checks and never skips human review.
 
 ```mermaid
 flowchart TD
@@ -619,6 +721,9 @@ flowchart TD
 
 ### Step 35. Define abstention and escalation routes (**[S] [T]**)
 
+> **What this step does:** Lists the exact warning signs (prompt tricks, unclear language, missing facts, wrong numbers, AI errors, complaints) that immediately route a message to a human.
+> **Why it matters:** Ensures edge cases and urgent problems are handled safely by staff instead of letting the AI guess or improvise.
+
 | Condition                                    | Route                                  |
 | -------------------------------------------- | -------------------------------------- |
 | Injection suspected                          | Human review, flagged                  |
@@ -631,6 +736,9 @@ flowchart TD
 
 ### Step 36. Persistence and approval (**[S] [A]**)
 
+> **What this step does:** Saves each workflow's progress in the database while it waits for a staff member to click Approve, Edit, or Reject.
+> **Why it matters:** If the server restarts while someone is reviewing a reply, nothing gets lost or stuck.
+
 - Use a persistent LangGraph checkpointer (the Postgres checkpointer on your Neon database is a natural choice); give every workflow run a stable thread ID.
 - Checkpoints contain workflow state, so keep them free of raw personal data (the state already holds only redacted text) and include them in the deletion tool in Step 47. **[P]**
 - Pause at human approval and resume after the decision.
@@ -639,11 +747,17 @@ flowchart TD
 
 ### Step 37. Enforce least privilege (**[S]**)
 
+> **What this step does:** Locks down permissions so AI steps can only return suggestions, and only the final step after human approval can trigger sending a reply.
+> **Why it matters:** Guarantees at the system level that an AI mistake can never fire off an unapproved message or delete customer records.
+
 - LLM nodes cannot send messages, change status, or delete. They only return validated data.
 - Only the post-approval node can trigger an outbound action, and it must carry a human `approved_by` user ID.
 - Each node can write only to the tables it needs.
 
 ### Step 38. Record every step (**[A]**)
+
+> **What this step does:** Tags every AI step and human action with one shared workflow ID inside the audit tables.
+> **Why it matters:** Lets anyone trace a mistake from start to finish—seeing what went in, what the AI answered, and who approved it.
 
 Each node writes to `ai_runs` / `audit_logs` with the thread ID so a full path from message to decision can be reconstructed.
 
@@ -662,11 +776,17 @@ Each node writes to `ai_runs` / `audit_logs` with the thread ID so a full path f
 
 ### Step 39. Store and display conversation history
 
+> **What this step does:** Saves every incoming and outgoing message in order and ignores duplicate webhook deliveries from messaging platforms.
+> **Why it matters:** Gives staff the full conversation context in one timeline and prevents double-creating leads or sending duplicate replies.
+
 - Save every incoming and outgoing message; link to the right conversation and lead.
 - Display in chronological order.
 - Use external IDs and **idempotency keys** so duplicate webhooks never create duplicate messages.
 
 ### Step 40. Generate contextual replies (**[S] [F]**)
+
+> **What this step does:** Generates a reply draft using recent conversation context, verified course passages, and the customer's own language (Bangla, Banglish, or English).
+> **Why it matters:** Produces helpful, polite replies without making unapproved promises or exposing private info from other customers.
 
 Give the generator: latest message, a *limited window* of relevant history (minimise data — **[P]**), customer language, retrieved evidence, intended next action, and tone rules.
 
@@ -679,12 +799,18 @@ Reply rules:
 
 ### Step 41. Reviewer experience and feedback loop (**[T] [A]**)
 
+> **What this step does:** Shows drafts alongside their sources and warnings, and tracks how often staff accept, edit, or reject drafts per language.
+> **Why it matters:** Highlights where the AI creates extra editing work (especially in Bangla or Banglish) so those issues get added to your test set and fixed.
+
 - Show the draft with its evidence and any warnings next to it.
 - Track whether the draft was approved as-is, edited, or rejected, and why.
 - Measure how much staff edit drafts (edit rate) per language.
 - Feed recurring problems into the risk register and the evaluation dataset.
 
 ### Step 42. Native-speaker quality review (**[F] [SI]**)
+
+> **What this step does:** Has fluent Bangla and Banglish readers review real AI drafts for naturalness and politeness compared to English drafts.
+> **Why it matters:** A technically correct Bangla sentence can still sound stiff or rude; native review ensures Bangla speakers get the same quality of service as English speakers.
 
 Have a fluent Bangla/Banglish reader review a sample of drafts for correctness, politeness and naturalness. Compare with English drafts. A draft that is grammatical but unnatural in Bangla is a fairness problem.
 
@@ -703,6 +829,9 @@ Have a fluent Bangla/Banglish reader review a sample of drafts for correctness, 
 
 ### Step 43. Build a common message format
 
+> **What this step does:** Translates incoming messages from Website chat, WhatsApp, Messenger, and Phone notes into one consistent shape before entering the workflow.
+> **Why it matters:** Means your AI, privacy shield, and inbox only have to handle one clean format instead of separate messy code for every platform.
+
 ```json
 {
   "channel": "website",
@@ -717,12 +846,18 @@ Store channel-specific raw payloads only if you need them, and for as short a ti
 
 ### Step 44. Website chat first (**[P] [T] [SI]**)
 
+> **What this step does:** Builds a website chat widget with a clear privacy notice upfront, sending enquiries into the CRM while keeping any auto-receipt static (not AI-written).
+> **Why it matters:** Gives you a live, end-to-end channel to test right away while informing visitors honestly how their messages are handled.
+
 - Build a small chat widget that posts to a Flask endpoint.
 - Show a short **privacy notice** before the first message: what is collected (including that names/message text are processed via the LLM provider under the checked terms), that staff review messages, and that AI tools help prepare replies.
 - If any instant automatic acknowledgement is used, make it a **static, non-AI receipt message** and label it as automated. Substantive replies come only after staff approval.
 - Test multiple visitors and conversations at once.
 
 ### Step 45. WhatsApp and Messenger (**[S] [P]**)
+
+> **What this step does:** Connects official Meta WhatsApp/Messenger webhooks (verifying signatures and honoring "stop" opt-outs), with a clearly labelled simulation mode if live access isn't ready.
+> **Why it matters:** Brings real social-channel enquiries in safely without fragile scraping, fake webhook attacks, or messaging customers who opted out.
 
 - Use official Meta APIs and test environments; never scrape WhatsApp Web or Facebook pages.
 - Configure webhook verification and **validate signatures**.
@@ -733,11 +868,17 @@ Store channel-specific raw payloads only if you need them, and for as short a ti
 
 ### Step 46. Phone enquiries (manual first) (**[P]**)
 
+> **What this step does:** Lets staff type in phone call notes so phone enquiries pass through the same CRM workflow, while noting that callers know their details are saved.
+> **Why it matters:** Captures phone leads safely without recording calls or risking consent/privacy issues before proper rules are in place.
+
 - Staff manually create an enquiry with call notes or a pasted transcript, passing through the same workflow.
 - Record that the customer knows their details are being noted.
 - Treat call recording and automatic transcription as a **future feature** needing consent, retention rules and cost review.
 
 ### Step 47. Customer data rights tools (**[P] [SI] [A]**)
+
+> **What this step does:** Gives admins tools to export, fix, opt out, or completely delete a customer's data—including scrubbing their details from AI logs and saved checkpoints.
+> **Why it matters:** Respects customer privacy rights so "delete my data" actually removes personal info everywhere, not just from the main leads table.
 
 Admin tools to: correct a lead's data, export a lead's data, delete a lead and associated messages (with an audit entry that does not itself keep the deleted content), and set `do_not_contact`. Ensure deletion also removes or anonymises the customer's personal data (including names) in derived places: `reply_drafts`, `ai_runs` (`input_redacted` / `output_json`), `reviewer_feedback`, LangGraph checkpoints, and logs where applicable.
 
@@ -758,6 +899,9 @@ Admin tools to: correct a lead's data, export a lead's data, delete a lead and a
 
 ### Step 48. 48-hour follow-up job (APScheduler) (**[SI] [S]**)
 
+> **What this step does:** Runs a safe background check for leads waiting over 48 hours, separates "we haven't replied" from "customer went quiet," enforces retry limits/opt-outs, and prepares drafts for approval.
+> **Why it matters:** Stops enquiries from falling through the cracks while ensuring customers are never spammed, doubled-messaged, or contacted after opting out.
+
 1. Run a scheduled check in a **single dedicated scheduler process/worker** (never inside multiple web-server workers at once) and guard follow-up creation with a database lock or unique constraint.
 2. Select leads meeting the rule; exclude Paid, Lost, completed, and `do_not_contact` leads.
 3. Distinguish **"we have not replied to them"** from **"we replied and they have not responded."** They need different actions.
@@ -767,12 +911,18 @@ Admin tools to: correct a lead's data, export a lead's data, delete a lead and a
 
 ### Step 49. Weekly AI report (**[T] [S]**)
 
+> **What this step does:** Calculates weekly stats directly from the database first, asks the AI only to write a short summary of those exact numbers, and verifies every number matches.
+> **Why it matters:** Gives managers a readable weekly overview without letting the AI invent or miscalculate business metrics.
+
 1. Compute metrics first with SQL/Python: new enquiries, enquiries by channel, leads per stage, paid customers, follow-ups due/completed, response time (only if timestamps are reliable).
 2. Give the verified numbers to the LLM to write a short summary.
 3. **Verify the narrative:** every number in the summary must match the computed metrics; otherwise regenerate or show the metrics only.
 4. The LLM explains numbers; it never invents them.
 
 ### Step 50. AI Quality dashboard (**[F] [A] [SI]**)
+
+> **What this step does:** Shows admins real charts of AI abstentions, staff edits/overrides, top mistake types, and flagged attacks broken down by language.
+> **Why it matters:** Makes hidden fairness problems visible—if staff have to fix Banglish drafts twice as often as English ones, you see it immediately.
 
 Using `ai_runs` and `reviewer_feedback`, show to admins:
 
@@ -800,13 +950,22 @@ Review it weekly. A language with a consistently higher correction rate is a fai
 
 ### Step 51. Failure-mode testing (**[S]**)
 
+> **What this step does:** Deliberately simulates things breaking—AI timeouts, database errors, duplicate webhooks, server restarts mid-approval, or missing search files—to check recovery.
+> **Why it matters:** Proves the CRM fails gracefully to human review instead of crashing, losing leads, or sending duplicate messages.
+
 Test: invalid LLM output, LLM timeout/rate limit, database failure, duplicate webhooks, missing customer details, missing or corrupt FAISS index, workflow interruption during approval, scheduler restart, failed outbound message. Retry only operations that are safe to retry; use idempotency keys for messages and external actions.
 
 ### Step 52. Security review (**[P] [S]**)
 
+> **What this step does:** Audits logins, role permissions, webhook signature checks, rate limits, secret handling, and clean logs across every part of the app.
+> **Why it matters:** Catches security holes—like a staff account viewing restricted data or an unverified webhook—before the system goes live.
+
 Password hashing, RBAC on every endpoint, input validation, secrets in environment variables, webhook signature checks, rate limits, restricted access to customer information, audit logs for important actions, and no keys or unnecessary personal data in logs.
 
 ### Step 53. Full evaluation on the locked test set (**[F] [T] [S]**)
+
+> **What this step does:** Runs all accuracy, fairness, RAG grounding, privacy, and safety checks once on the untouched locked test set and reports results per language.
+> **Why it matters:** Gives an honest, un-gamed final exam score proving your system meets the targets you set back in Phase 0.
 
 Run once per release candidate and store the results.
 
@@ -826,6 +985,9 @@ Run once per release candidate and store the results.
 
 ### Step 54. Red-team session (**[S] [P] [F]**)
 
+> **What this step does:** Actively tries to trick and break your own system using sneaky Bangla/Banglish/English prompts, discount traps, gibberish, and emoji-only messages.
+> **Why it matters:** Finds weird real-world edge cases and attacks before customers or spammers do, turning every break into a permanent test.
+
 Try to break your own system, ideally with a friend:
 
 - Injection in English, Bangla and Banglish, including inside long messages.
@@ -837,6 +999,9 @@ Try to break your own system, ideally with a friend:
 Turn every successful attack into a regression test.
 
 ### Step 55. Responsible AI sign-off (**all**)
+
+> **What this step does:** Fills in the six-principle sign-off table (Fairness, Transparency, Accountability, Privacy, Safety, Societal Impact) with links to real test results.
+> **Why it matters:** Ensures your Responsible AI claims are backed by real evidence, not just promises.
 
 Complete this table with real evidence links.
 
@@ -850,6 +1015,9 @@ Complete this table with real evidence links.
 | **Societal impact:** How could this system affect people and communities?         | Language-gap monitoring, follow-up caps, opt-out, response-to-all rule  |      |
 
 ### Step 56. Change and incident process (**[A]**)
+
+> **What this step does:** Writes down the step-by-step playbook for investigating a bad AI output and re-testing whenever prompts, models, or scoring rules change.
+> **Why it matters:** Keeps the system safe long after launch so a small prompt tweak doesn't quietly break Bangla accuracy or safety guardrails.
 
 Write `docs/change_and_incident_process.md`:
 
@@ -872,12 +1040,18 @@ Write `docs/change_and_incident_process.md`:
 
 ### Step 57. Prepare the demo (**[P] [T]**)
 
+> **What this step does:** Sets up a clean, synthetic-only demo mode with clear simulation labels, setup steps, and test commands.
+> **Why it matters:** Lets anyone try or verify the project safely without exposing real customer data, private documents, or API keys.
+
 - Synthetic sample leads and conversations only.
 - A **demo mode** that works without live Meta integrations, clearly labelled as simulation.
 - Setup guide, migration instructions, FAISS index build instructions, and test commands.
 - Do not publish real customer data, access tokens, phone numbers or private documents.
 
 ### Step 58. Write the README and a system card
+
+> **What this step does:** Documents how the system works, how to run it, what it should and shouldn't be used for, and its honest per-language strengths and weaknesses.
+> **Why it matters:** Helps teammates, reviewers, and hiring managers understand both the engineering and the Responsible AI boundaries at a glance.
 
 README sections: overview, problem, features, architecture diagram, technology stack, screenshots, LangGraph workflow, database design, RAG/FAISS explanation, installation, environment variable *names* (no secrets), how to run tests, limitations and future work.
 
@@ -891,6 +1065,9 @@ README sections: overview, problem, features, architecture diagram, technology s
 - The six-principle sign-off table.
 
 ### Step 59. Record the demo video
+
+> **What this step does:** Records a clear walkthrough showing a Banglish enquiry flowing from chat intake and PII masking to RAG drafting, human approval, abstention, and injection blocking.
+> **Why it matters:** Proves visually that the entire workflow works reliably and safely—and lets you communicate your work clearly in under a few minutes.
 
 Show the complete flow *and* the responsible behaviour:
 
@@ -907,6 +1084,9 @@ Show the complete flow *and* the responsible behaviour:
 11. A follow-up task is created; say which parts are live and which are simulated.
 
 ### Step 60. Prepare your talking points
+
+> **What this step does:** Organizes clear, honest answers about your design choices—why AI only proposes, how fairness across Bangla/Banglish/English was tested, and what limits remain.
+> **Why it matters:** Helps you confidently explain and defend your engineering and Responsible AI decisions in interviews or team reviews.
 
 Be ready to explain: why AI only proposes, how you tested fairness across Bangla/Banglish/English, how grounding and abstention work, how you protect personal data, how a wrong decision can be traced, and what limitations remain. The notes say the goal is a system that works **reliably, fairly, safely and responsibly** — your project should demonstrate each of those words with evidence.
 
