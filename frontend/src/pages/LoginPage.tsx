@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AlertTriangle, Lock, Mail, ShieldCheck } from 'lucide-react'
+import { AlertTriangle, Lock, Mail, ShieldCheck, Sparkles } from 'lucide-react'
 
 export interface LoginPageProps {
   onLogin: (email: string) => { ok: boolean; error?: string }
@@ -27,26 +27,29 @@ export function LoginPage({ onLogin }: LoginPageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <main className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+    <div className="min-h-screen bg-[#1a1a1a] flex items-center justify-center p-4">
+      <main className="w-full max-w-md rounded-xl border border-[#2a2a2a] bg-[#222222] p-6 sm:p-8 space-y-6">
         <div className="space-y-2 text-center">
-          <div className="mx-auto h-11 w-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg">
-            LF
+          <div className="mx-auto h-11 w-11 rounded-lg bg-[#e8822a] text-[#1a1a1a] flex items-center justify-center">
+            <Sparkles className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h1 className="text-xl font-semibold text-slate-900">Sign in to AI LeadFlow CRM</h1>
-          <p className="text-xs text-slate-600">
+          <h1 className="text-2xl font-semibold text-white">Sign in to AI LeadFlow CRM</h1>
+          <p className="text-xs text-[#9ca3af]">
             Phase 1 Mock Workspace · Role-based access preview (Admin &amp; Staff)
           </p>
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div>
-            <label htmlFor="login-email" className="block text-xs font-medium text-slate-700 mb-1">
+            <label
+              htmlFor="login-email"
+              className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a] mb-1.5"
+            >
               Email address
             </label>
             <div className="relative">
               <Mail
-                className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+                className="h-4 w-4 text-[#8a8a8a] absolute left-3 top-1/2 -translate-y-1/2"
                 aria-hidden="true"
               />
               <input
@@ -55,18 +58,21 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nadia.rahman@leadflow.local"
-                className="w-full h-10 pl-9 pr-3 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] text-sm text-white placeholder:text-[#666666] focus:border-[#e8822a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="login-password" className="block text-xs font-medium text-slate-700 mb-1">
+            <label
+              htmlFor="login-password"
+              className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a] mb-1.5"
+            >
               Password
             </label>
             <div className="relative">
               <Lock
-                className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+                className="h-4 w-4 text-[#8a8a8a] absolute left-3 top-1/2 -translate-y-1/2"
                 aria-hidden="true"
               />
               <input
@@ -75,7 +81,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password (min 6 chars)"
-                className="w-full h-10 pl-9 pr-3 rounded-lg border border-slate-300 text-sm text-slate-900 focus:border-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] text-sm text-white placeholder:text-[#666666] focus:border-[#e8822a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
               />
             </div>
           </div>
@@ -83,24 +89,24 @@ export function LoginPage({ onLogin }: LoginPageProps) {
           {error && (
             <div
               role="alert"
-              className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800 flex items-start gap-2"
+              className="rounded-lg border border-[#f87171]/30 bg-[#f87171]/10 px-3 py-2 text-xs text-[#f87171] flex items-start gap-2"
             >
-              <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" aria-hidden="true" />
+              <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
               <span>{error}</span>
             </div>
           )}
 
           <button
             type="submit"
-            className="w-full h-10 rounded-lg bg-indigo-600 text-sm font-medium text-white hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
+            className="w-full h-10 rounded-lg bg-[#e8822a] text-sm font-semibold text-[#1a1a1a] hover:bg-[#e8822a]/90 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
           >
             Sign In
           </button>
         </form>
 
-        <div className="border-t border-slate-100 pt-4 space-y-2">
-          <p className="text-[11px] font-medium text-slate-500 flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
+        <div className="border-t border-[#2a2a2a] pt-4 space-y-2">
+          <p className="text-[11px] font-medium text-[#9ca3af] flex items-center gap-1.5">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#e8822a]" aria-hidden="true" />
             Quick fill demo accounts:
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -111,7 +117,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                 setPassword('demo1234')
                 setError(null)
               }}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+              className="px-2.5 py-1.5 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] text-xs font-medium text-gray-200 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
             >
               Fill Admin
             </button>
@@ -122,7 +128,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
                 setPassword('demo1234')
                 setError(null)
               }}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+              className="px-2.5 py-1.5 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] text-xs font-medium text-gray-200 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
             >
               Fill Staff
             </button>

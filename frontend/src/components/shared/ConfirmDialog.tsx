@@ -39,20 +39,20 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
-      <div className="w-full max-w-sm rounded-xl bg-white border border-slate-200 shadow-xl p-5 space-y-4">
+      <div className="w-full max-w-sm rounded-xl bg-[#222222] border border-[#3a3a3a] p-5 space-y-4">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2.5">
             {destructive && (
-              <span className="h-8 w-8 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+              <span className="h-8 w-8 rounded-full bg-[#f87171]/15 border border-[#f87171]/30 text-[#f87171] flex items-center justify-center shrink-0">
                 <AlertTriangle className="h-4 w-4" aria-hidden="true" />
               </span>
             )}
-            <h2 id="confirm-dialog-title" className="text-base font-semibold text-slate-900">
+            <h2 id="confirm-dialog-title" className="text-base font-semibold text-white">
               {title}
             </h2>
           </div>
@@ -60,30 +60,30 @@ export function ConfirmDialog({
             type="button"
             onClick={onCancel}
             aria-label="Close confirmation dialog"
-            className="p-1 rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+            className="p-1 rounded-lg text-[#9ca3af] hover:bg-[#2a2a2a] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <p className="text-sm text-slate-600">{description}</p>
+        <p className="text-sm text-[#9ca3af]">{description}</p>
 
         <div className="flex justify-end gap-2 pt-1">
           <button
             ref={cancelRef}
             type="button"
             onClick={onCancel}
-            className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+            className="px-3.5 py-2 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] text-xs font-medium text-[#9ca3af] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className={`px-3.5 py-2 rounded-lg text-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 ${
               destructive
-                ? 'bg-rose-600 hover:bg-rose-700 focus-visible:ring-rose-600'
-                : 'bg-indigo-600 hover:bg-indigo-700 focus-visible:ring-indigo-600'
+                ? 'bg-[#f87171] text-[#1a1a1a] hover:bg-[#f87171]/90 focus-visible:ring-[#f87171]'
+                : 'bg-[#e8822a] text-[#1a1a1a] hover:bg-[#e8822a]/90 focus-visible:ring-[#e8822a]'
             }`}
           >
             {confirmLabel}

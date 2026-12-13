@@ -1,22 +1,30 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 
-describe('LeadFlow CRM Phase 1 Complete Journey (Steps 10 & 11)', () => {
+describe('LeadFlow Dark Enterprise Dashboard & Phase 1 Journey', () => {
   beforeEach(() => {
     window.localStorage.clear()
   })
 
-  it('renders semantic landmarks, persists sidebar state, and supports mobile focus trap', () => {
+  it('renders semantic landmarks, grouped sidebar, breadcrumb, sparklines, AI insight bar, and enquiries table', () => {
     render(<App />)
 
     expect(screen.getByRole('banner')).toBeInTheDocument()
     expect(screen.getByRole('main')).toBeInTheDocument()
-    expect(screen.getByRole('complementary', { name: 'Sidebar navigation' })).toBeInTheDocument()
+    const sidebar = screen.getByRole('complementary', { name: 'Sidebar navigation' })
+    expect(sidebar).toBeInTheDocument()
+    expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toHaveTextContent('Overview')
 
-    // Persist sidebar collapsed state
-    fireEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }))
-    expect(window.localStorage.getItem('leadflow.sidebar.collapsed')).toBe('true')
+    expect(within(sidebar).getByText('Main Menu')).toBeInTheDocument()
+    expect(within(sidebar).getByText('Leads & Pipeline')).toBeInTheDocument()
+    expect(within(sidebar).getByText('Knowledge & AI')).toBeInTheDocument()
+    expect(within(sidebar).getByText('Pro Plan')).toBeInTheDocument()
+
+    expect(screen.getByText('Total Enquiries')).toBeInTheDocument()
+    expect(screen.getByText('Monthly Lead Volume vs. Qualified Leads')).toBeInTheDocument()
+    expect(screen.getByText(/Bangla & Banglish accuracy within 2\.3%/i)).toBeInTheDocument()
+    expect(screen.getByText('Recent Enquiries')).toBeInTheDocument()
 
     // Mobile drawer focus trap & Escape restore
     const hamburger = screen.getByRole('button', { name: 'Open navigation menu' })
@@ -35,31 +43,27 @@ describe('LeadFlow CRM Phase 1 Complete Journey (Steps 10 & 11)', () => {
     fireEvent.click(screen.getByRole('menuitem', { name: /Sign out/i }))
     expect(screen.getByRole('heading', { name: /Sign in to AI LeadFlow CRM/i })).toBeInTheDocument()
 
-    // Invalid submit shows validation error
     fireEvent.click(screen.getByRole('button', { name: 'Sign In' }))
     expect(screen.getByRole('alert')).toHaveTextContent(/valid work email/i)
 
-    // Quick-fill Staff account and sign in
     fireEvent.click(screen.getByRole('button', { name: 'Fill Staff' }))
     fireEvent.click(screen.getByRole('button', { name: 'Sign In' }))
-    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Overview' })).toBeInTheDocument()
   })
 
-  it('navigates across Inbox, Reply Assistant, Pipeline, Leads, Follow-ups, KB, Reports, AI Quality, and Settings', () => {
+  it('navigates across all CRM pages and enforces Responsible AI guardrails', () => {
     render(<App />)
 
-    // Dashboard -> skeletons toggle
     fireEvent.click(screen.getByRole('button', { name: 'Preview Skeletons' }))
     expect(screen.getAllByRole('status').length).toBeGreaterThanOrEqual(4)
     fireEvent.click(screen.getByRole('button', { name: 'Show Loaded Cards' }))
 
-    // Unified Inbox: select abstained Bangla conversation & verify abstention notice
+    // Unified Inbox: abstention + non-autofocused Approve
     fireEvent.click(screen.getAllByRole('button', { name: /Unified Inbox/i })[0])
     expect(screen.getByRole('heading', { name: 'Unified Inbox' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /Tahmina Akter/i }))
     expect(screen.getByText('Not enough evidence — staff confirmation needed')).toBeInTheDocument()
 
-    // Select Rafi Ahmed and verify Approve is not auto-focused, then approve
     fireEvent.click(screen.getByRole('button', { name: /Rafi Ahmed/i }))
     const approveBtn = screen.getByRole('button', { name: /Approve & Queue Send/i })
     expect(document.activeElement).not.toBe(approveBtn)
@@ -70,18 +74,18 @@ describe('LeadFlow CRM Phase 1 Complete Journey (Steps 10 & 11)', () => {
     fireEvent.click(screen.getAllByRole('button', { name: /AI Reply Assistant/i })[0])
     expect(screen.getByRole('heading', { name: 'AI Reply Assistant' })).toBeInTheDocument()
 
-    // Lead Pipeline: move lead stage
+    // Lead Pipeline
     fireEvent.click(screen.getAllByRole('button', { name: /Lead Pipeline/i })[0])
     expect(screen.getByRole('heading', { name: /Lead Pipeline/i })).toBeInTheDocument()
 
-    // Leads Table: open Add Lead modal and add a lead
+    // Leads Table: add lead
     fireEvent.click(screen.getAllByRole('button', { name: /Leads Table/i })[0])
     fireEvent.click(screen.getByRole('button', { name: 'Add Lead' }))
     fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Imran Hossain' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save Lead' }))
     expect(screen.getByText('Imran Hossain')).toBeInTheDocument()
 
-    // Follow-ups: opt-out block visible
+    // Follow-ups
     fireEvent.click(screen.getAllByRole('button', { name: /Follow-ups/i })[0])
     expect(screen.getByText(/Blocked by do_not_contact opt-out rule/i)).toBeInTheDocument()
 
@@ -93,16 +97,15 @@ describe('LeadFlow CRM Phase 1 Complete Journey (Steps 10 & 11)', () => {
     fireEvent.click(screen.getAllByRole('button', { name: /Reports/i })[0])
     expect(screen.getByText(/Every number verified against SQL/i)).toBeInTheDocument()
 
-    // AI Quality (Admin view shows Gate 0 gap check)
+    // AI Quality Admin vs Staff RBAC
     fireEvent.click(screen.getAllByRole('button', { name: /AI Quality/i })[0])
     expect(screen.getByText(/Gate 0 Fairness Check/i)).toBeInTheDocument()
 
-    // Switch to Staff and verify AI Quality RBAC lock
     fireEvent.click(screen.getByRole('button', { name: /User menu for/i }))
     fireEvent.click(screen.getByRole('menuitem', { name: /Switch to Staff preview/i }))
     expect(screen.getByText('Admin role required')).toBeInTheDocument()
 
-    // Settings & Audit Log reflects earlier actions
+    // Settings & Audit Log
     fireEvent.click(screen.getAllByRole('button', { name: /Settings & Logs/i })[0])
     expect(screen.getByRole('heading', { name: /Settings & Audit Log/i })).toBeInTheDocument()
     expect(screen.getByText(/Imran Hossain/)).toBeInTheDocument()

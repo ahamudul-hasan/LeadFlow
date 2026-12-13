@@ -12,17 +12,17 @@ const CONFIDENCE_CONFIG: Record<
 > = {
   high: {
     text: 'High certainty',
-    classes: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    classes: 'bg-[#4ade80]/10 text-[#4ade80] border-[#4ade80]/20',
     icon: CheckCircle2,
   },
   medium: {
     text: 'Medium certainty — verify details',
-    classes: 'bg-amber-50 text-amber-800 border-amber-200',
+    classes: 'bg-[#fbbf24]/10 text-[#fbbf24] border-[#fbbf24]/20',
     icon: AlertCircle,
   },
   low: {
     text: 'Low certainty — human review needed',
-    classes: 'bg-rose-50 text-rose-700 border-rose-200',
+    classes: 'bg-[#f87171]/10 text-[#f87171] border-[#f87171]/20',
     icon: HelpCircle,
   },
 }
@@ -33,9 +33,9 @@ export function ConfidenceIndicator({ level, contextLabel }: ConfidenceIndicator
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${cfg.classes}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${cfg.classes}`}
     >
-      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <Icon className="h-3 w-3 shrink-0" aria-hidden="true" />
       <span>{contextLabel ? `${contextLabel}: ${cfg.text}` : cfg.text}</span>
     </span>
   )

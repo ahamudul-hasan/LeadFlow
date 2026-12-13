@@ -20,27 +20,28 @@ export function ApprovalBar({
 
   return (
     <div
-      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#2a2a2a] bg-[#1a1a1a] p-3"
       role="region"
       aria-label="Human reply approval controls"
     >
-      <p className="text-xs text-slate-600">
+      <p className="text-xs text-[#9ca3af]">
         {isFinal ? (
           <span>
-            Decision recorded: <strong className="text-slate-900">{status.replace('_', ' ')}</strong>
+            Decision recorded:{' '}
+            <strong className="text-white">{status.replace('_', ' ')}</strong>
           </span>
         ) : (
           <span>Human review required before sending. Nothing is sent automatically.</span>
         )}
       </p>
 
-      {/* Secondary / Reject placed before Approve; Approve is never auto-focused or pre-selected */}
+      {/* Edit & Reject placed before Approve; Approve is never auto-focused or pre-selected */}
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={onEdit}
           disabled={disabled}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] text-xs font-medium text-gray-200 hover:text-white disabled:opacity-50 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
         >
           <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Edit Draft</span>
@@ -50,7 +51,7 @@ export function ApprovalBar({
           type="button"
           onClick={onReject}
           disabled={disabled}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 text-xs font-medium text-white hover:bg-rose-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:ring-offset-1"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#f87171]/30 bg-[#f87171]/15 text-xs font-medium text-[#f87171] hover:bg-[#f87171]/25 disabled:opacity-50 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f87171]"
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Reject</span>
@@ -60,7 +61,7 @@ export function ApprovalBar({
           type="button"
           onClick={onApprove}
           disabled={disabled || status === 'abstained'}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 text-xs font-medium text-white hover:bg-emerald-700 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#e8822a] text-xs font-semibold text-[#1a1a1a] hover:bg-[#e8822a]/90 disabled:opacity-50 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
         >
           <Check className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Approve &amp; Queue Send</span>

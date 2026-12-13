@@ -20,15 +20,13 @@ export function RedactedText({
 
   return (
     <div className="space-y-2">
-      <p className="text-sm text-slate-800 bangla-prose whitespace-pre-wrap">{displayText}</p>
+      <p className="text-sm text-gray-200 bangla-prose whitespace-pre-wrap">{displayText}</p>
 
       {maskedTokens.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-          <span className="inline-flex items-center gap-1 text-slate-600">
-            <Lock className="h-3 w-3 text-slate-400" aria-hidden="true" />
-            <span>
-              AI saw masked tokens: {maskedTokens.join(', ')}
-            </span>
+          <span className="inline-flex items-center gap-1 text-[#9ca3af]">
+            <Lock className="h-3 w-3 text-[#e8822a]" aria-hidden="true" />
+            <span>AI saw masked tokens: {maskedTokens.join(', ')}</span>
           </span>
 
           {hasOriginal ? (
@@ -36,7 +34,7 @@ export function RedactedText({
               type="button"
               onClick={() => setRevealed((prev) => !prev)}
               aria-pressed={revealed}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] text-gray-200 hover:text-white font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
             >
               {revealed ? (
                 <>
@@ -51,7 +49,7 @@ export function RedactedText({
               )}
             </button>
           ) : (
-            <span className="text-[11px] text-slate-500">Original PII restricted</span>
+            <span className="text-[11px] text-[#8a8a8a]">Original PII restricted</span>
           )}
         </div>
       )}

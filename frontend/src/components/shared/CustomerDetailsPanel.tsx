@@ -16,13 +16,13 @@ export function CustomerDetailsPanel({
 }: CustomerDetailsPanelProps) {
   return (
     <aside aria-label="Customer details" className="space-y-4">
-      <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+      <div className="rounded-xl border border-[#2a2a2a] bg-[#222222] p-4 space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
-            <h2 className="text-base font-semibold text-slate-900 bangla-prose truncate">
+            <h2 className="text-base font-semibold text-white bangla-prose truncate">
               {lead.name ?? 'Unknown Contact'}
             </h2>
-            <p className="text-xs text-slate-500">{lead.intent.replace('_', ' ')}</p>
+            <p className="text-xs text-[#9ca3af]">{lead.intent.replace('_', ' ')}</p>
           </div>
           <LeadStatusBadge status={lead.status} />
         </div>
@@ -30,39 +30,39 @@ export function CustomerDetailsPanel({
         <div className="flex flex-wrap gap-1.5">
           <ChannelBadge channel={lead.source} />
           {lead.doNotContact && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#f87171]/20 bg-[#f87171]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#f87171]">
               <Ban className="h-3 w-3" aria-hidden="true" />
               Do Not Contact
             </span>
           )}
         </div>
 
-        <dl className="space-y-2 pt-2 border-t border-slate-100 text-xs">
+        <dl className="space-y-2 pt-2 border-t border-[#2a2a2a] text-xs">
           <div className="flex items-center justify-between gap-2">
-            <dt className="text-slate-500 flex items-center gap-1.5">
+            <dt className="text-[#8a8a8a] flex items-center gap-1.5">
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
               Phone
             </dt>
-            <dd className="font-medium text-slate-900">{lead.phone ?? 'Not provided'}</dd>
+            <dd className="font-medium text-white">{lead.phone ?? 'Not provided'}</dd>
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <dt className="text-slate-500 flex items-center gap-1.5">
+            <dt className="text-[#8a8a8a] flex items-center gap-1.5">
               <Mail className="h-3.5 w-3.5" aria-hidden="true" />
               Email
             </dt>
-            <dd className="font-medium text-slate-900 truncate">{lead.email ?? 'Not provided'}</dd>
+            <dd className="font-medium text-white truncate">{lead.email ?? 'Not provided'}</dd>
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <dt className="text-slate-500">Program Interest</dt>
-            <dd className="flex items-center gap-1.5 font-medium text-slate-900">
+            <dt className="text-[#8a8a8a]">Program Interest</dt>
+            <dd className="flex items-center gap-1.5 font-medium text-white">
               <span>{lead.interest ?? 'Unspecified'}</span>
               {onEditInterest && (
                 <button
                   type="button"
                   onClick={onEditInterest}
-                  className="text-indigo-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded"
+                  className="text-[#e8822a] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a] rounded"
                 >
                   Edit
                 </button>
@@ -71,11 +71,11 @@ export function CustomerDetailsPanel({
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <dt className="text-slate-500 flex items-center gap-1">
-              <ShieldCheck className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+            <dt className="text-[#8a8a8a] flex items-center gap-1">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#4ade80]" aria-hidden="true" />
               Retention
             </dt>
-            <dd className="text-slate-700">Until {lead.retentionUntil}</dd>
+            <dd className="text-[#9ca3af]">Until {lead.retentionUntil}</dd>
           </div>
         </dl>
       </div>

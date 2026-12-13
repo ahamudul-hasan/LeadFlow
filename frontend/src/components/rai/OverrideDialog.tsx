@@ -105,21 +105,21 @@ function OverrideDialogContent({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70"
       role="dialog"
       aria-modal="true"
       aria-labelledby="override-dialog-title"
     >
-      <div className="w-full max-w-md rounded-xl bg-white border border-slate-200 shadow-xl p-5 space-y-4">
+      <div className="w-full max-w-md rounded-xl bg-[#222222] border border-[#3a3a3a] p-5 space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h2 id="override-dialog-title" className="text-base font-semibold text-slate-900">
+          <h2 id="override-dialog-title" className="text-base font-semibold text-white">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close override dialog"
-            className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+            className="p-1.5 rounded-lg text-[#9ca3af] hover:bg-[#2a2a2a] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -127,7 +127,10 @@ function OverrideDialogContent({
 
         <form onSubmit={handleSubmit} className="space-y-3">
           <div>
-            <label htmlFor="override-new-value" className="block text-xs font-medium text-slate-700 mb-1">
+            <label
+              htmlFor="override-new-value"
+              className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a] mb-1.5"
+            >
               {fieldLabel}
             </label>
             <input
@@ -136,19 +139,22 @@ function OverrideDialogContent({
               type="text"
               value={newValue}
               onChange={(e) => setNewValue(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+              className="w-full rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] px-3 py-2 text-sm text-white focus:border-[#e8822a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
             />
           </div>
 
           <div>
-            <label htmlFor="override-reason-code" className="block text-xs font-medium text-slate-700 mb-1">
+            <label
+              htmlFor="override-reason-code"
+              className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a] mb-1.5"
+            >
               Reason category
             </label>
             <select
               id="override-reason-code"
               value={reasonCode}
               onChange={(e) => setReasonCode(e.target.value as FeedbackReasonCode)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 bg-white focus:border-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+              className="w-full rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] px-3 py-2 text-sm text-white focus:border-[#e8822a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
             >
               {REASON_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -159,7 +165,10 @@ function OverrideDialogContent({
           </div>
 
           <div>
-            <label htmlFor="override-comment" className="block text-xs font-medium text-slate-700 mb-1">
+            <label
+              htmlFor="override-comment"
+              className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a] mb-1.5"
+            >
               Audit note (required)
             </label>
             <textarea
@@ -168,12 +177,12 @@ function OverrideDialogContent({
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="Explain why you changed the AI suggestion..."
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+              className="w-full rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] px-3 py-2 text-sm text-white placeholder:text-[#666666] focus:border-[#e8822a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
             />
           </div>
 
           {error && (
-            <p role="alert" className="text-xs text-rose-700 font-medium">
+            <p role="alert" className="text-xs text-[#f87171] font-medium">
               {error}
             </p>
           )}
@@ -182,13 +191,13 @@ function OverrideDialogContent({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+              className="px-3.5 py-2 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] text-xs font-medium text-[#9ca3af] hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-3.5 py-2 rounded-lg bg-indigo-600 text-sm font-medium text-white hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
+              className="px-3.5 py-2 rounded-lg bg-[#e8822a] text-xs font-semibold text-[#1a1a1a] hover:bg-[#e8822a]/90 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
             >
               Save Override
             </button>

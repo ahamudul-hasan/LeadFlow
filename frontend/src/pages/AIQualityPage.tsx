@@ -18,11 +18,11 @@ export function AIQualityPage({ userRole, metrics }: AIQualityPageProps) {
           title="AI Quality & Fairness (Admin Only)"
           subtitle="Restricted to Admin reviewers under RBAC policy."
         />
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-6 flex items-start gap-3 text-amber-950">
-          <Lock className="h-5 w-5 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="rounded-xl border border-[#fbbf24]/30 bg-[#fbbf24]/10 p-6 flex items-start gap-3">
+          <Lock className="h-5 w-5 text-[#fbbf24] shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1">
-            <p className="text-sm font-semibold">Admin role required</p>
-            <p className="text-xs text-amber-900">
+            <p className="text-sm font-semibold text-[#fbbf24]">Admin role required</p>
+            <p className="text-xs text-gray-200">
               Switch to the Admin demo user in the top header or login screen to inspect per-language fairness and override metrics.
             </p>
           </div>
@@ -38,6 +38,7 @@ export function AIQualityPage({ userRole, metrics }: AIQualityPageProps) {
       value: `${metrics.overallOverrideRatePct}%`,
       changeLabel: 'Across all AI tasks',
       trend: 'neutral',
+      sparkline: [36, 44, 52, 60, 58],
       icon: ShieldAlert,
     },
     {
@@ -46,6 +47,7 @@ export function AIQualityPage({ userRole, metrics }: AIQualityPageProps) {
       value: `${metrics.overallAbstentionRatePct}%`,
       changeLabel: 'Routed to staff safely',
       trend: 'up',
+      sparkline: [40, 55, 62, 70, 74],
       icon: ShieldAlert,
     },
     {
@@ -54,6 +56,7 @@ export function AIQualityPage({ userRole, metrics }: AIQualityPageProps) {
       value: `${metrics.overallCorrectionRatePct}%`,
       changeLabel: 'Logged via feedback',
       trend: 'neutral',
+      sparkline: [65, 58, 52, 46, 42],
       icon: ShieldAlert,
     },
     {
@@ -62,16 +65,17 @@ export function AIQualityPage({ userRole, metrics }: AIQualityPageProps) {
       value: String(metrics.flaggedInjectionCount),
       changeLabel: '0 unauthorized actions',
       trend: 'up',
+      sparkline: [30, 35, 50, 70, 90],
       icon: ShieldAlert,
     },
   ]
 
   const langColumns: DataTableColumn<LanguageQualityMetric>[] = [
-    { key: 'lang', header: 'Language', render: (r) => <span className="font-semibold">{r.language}</span> },
-    { key: 'acc', header: 'Accuracy', render: (r) => <span className="tabular-nums">{r.accuracyPct}%</span> },
-    { key: 'edit', header: 'Staff Edit Rate', render: (r) => <span className="tabular-nums">{r.editRatePct}%</span> },
-    { key: 'abs', header: 'Abstention Rate', render: (r) => <span className="tabular-nums">{r.abstentionRatePct}%</span> },
-    { key: 'runs', header: 'Total Runs', render: (r) => <span className="tabular-nums">{r.totalRuns}</span> },
+    { key: 'lang', header: 'Language', render: (r) => <span className="font-semibold text-white">{r.language}</span> },
+    { key: 'acc', header: 'Accuracy', render: (r) => <span className="tabular-nums text-[#4ade80] font-semibold">{r.accuracyPct}%</span> },
+    { key: 'edit', header: 'Staff Edit Rate', render: (r) => <span className="tabular-nums text-gray-200">{r.editRatePct}%</span> },
+    { key: 'abs', header: 'Abstention Rate', render: (r) => <span className="tabular-nums text-[#fbbf24]">{r.abstentionRatePct}%</span> },
+    { key: 'runs', header: 'Total Runs', render: (r) => <span className="tabular-nums text-white">{r.totalRuns}</span> },
   ]
 
   const mainAccuracies = metrics.byLanguage
@@ -86,7 +90,7 @@ export function AIQualityPage({ userRole, metrics }: AIQualityPageProps) {
         subtitle="Admin view tracking per-language accuracy, staff edit rates, abstentions, and Gate 0 fairness gaps (mock metrics)."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
         {summaryStats.map((stat) => (
           <StatCard key={stat.id} stat={stat} />
         ))}
@@ -95,8 +99,8 @@ export function AIQualityPage({ userRole, metrics }: AIQualityPageProps) {
       <div
         className={`rounded-xl border p-4 text-xs ${
           languageGap <= 5
-            ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-            : 'border-amber-200 bg-amber-50 text-amber-900'
+            ? 'border-[#4ade80]/25 bg-[#4ade80]/10 text-[#4ade80]'
+            : 'border-[#fbbf24]/25 bg-[#fbbf24]/10 text-[#fbbf24]'
         }`}
       >
         <strong>Gate 0 Fairness Check (Bangla / Banglish / English gap):</strong>{' '}
@@ -110,13 +114,15 @@ export function AIQualityPage({ userRole, metrics }: AIQualityPageProps) {
         caption="AI quality metrics by language"
       />
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
-        <h2 className="text-sm font-semibold text-slate-900">Top Error Categories</h2>
+      <section className="rounded-xl border border-[#2a2a2a] bg-[#222222] p-5 space-y-3">
+        <h2 className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a]">
+          Top Error Categories
+        </h2>
         <ul className="space-y-2 text-sm">
           {metrics.topErrorCategories.map((cat) => (
-            <li key={cat.reasonCode} className="flex items-center justify-between text-slate-700">
+            <li key={cat.reasonCode} className="flex items-center justify-between text-[#9ca3af]">
               <span>{cat.label}</span>
-              <span className="font-semibold tabular-nums text-slate-900">{cat.count}</span>
+              <span className="font-semibold tabular-nums text-white">{cat.count}</span>
             </li>
           ))}
         </ul>

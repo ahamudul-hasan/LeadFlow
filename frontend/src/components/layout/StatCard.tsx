@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react'
+import { Info } from 'lucide-react'
 import type { StatCardData } from '../../types/layout'
 
 export interface StatCardProps {
@@ -10,44 +10,53 @@ export interface StatCardSkeletonProps {
 }
 
 export function StatCard({ stat }: StatCardProps) {
-  const Icon = stat.icon
-
-  const trendConfig = {
-    up: {
-      icon: ArrowUpRight,
-      classes: 'text-emerald-700 bg-emerald-50 border-emerald-200',
-    },
-    down: {
-      icon: ArrowDownRight,
-      classes: 'text-rose-700 bg-rose-50 border-rose-200',
-    },
-    neutral: {
-      icon: Minus,
-      classes: 'text-slate-700 bg-slate-100 border-slate-200',
-    },
-  }[stat.trend]
-
-  const TrendIcon = trendConfig.icon
+  const changeColor =
+    stat.trend === 'down'
+      ? 'text-[#f87171]'
+      : stat.trend === 'neutral'
+        ? 'text-[#fbbf24]'
+        : 'text-[#4ade80]'
 
   return (
-    <article className="h-36 rounded-xl bg-white border border-slate-200 p-4 xl:p-5 shadow-xs flex flex-col justify-between min-w-0">
-      <div className="flex items-center justify-between gap-2 h-6 min-w-0">
-        <h3 className="text-sm font-medium text-slate-600 truncate">{stat.label}</h3>
-        <span className="h-8 w-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-          <Icon className="h-4 w-4" aria-hidden="true" />
-        </span>
+    <article className="h-[146px] rounded-xl bg-[#222222] border border-[#2a2a2a] p-4 flex flex-col justify-between min-w-0 transition-colors duration-200 hover:border-[#3a3a3a]">
+      {/* Top: 10px uppercase tracked gray label */}
+      <div className="flex items-center justify-between gap-2 h-4 min-w-0">
+        <h3 className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a] truncate">
+          {stat.label}
+        </h3>
       </div>
 
-      <p className="text-2xl font-semibold tracking-tight text-slate-900 tabular-nums h-8 flex items-center">
-        {stat.value}
-      </p>
+      {/* Middle: 24px bold white value + 5-bar amber Sparkline (h=40px, w=6px, 40%/100% opacity) */}
+      <div className="flex items-end justify-between gap-3 h-10">
+        <p className="text-2xl font-semibold tracking-tight text-white tabular-nums leading-none">
+          {stat.value}
+        </p>
 
-      <div className="flex items-center gap-2 h-6 min-w-0">
-        <span
-          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium max-w-full min-w-0 ${trendConfig.classes}`}
+        <div
+          aria-hidden="true"
+          className="h-10 flex items-end gap-[2px] shrink-0"
         >
-          <TrendIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
-          <span className="truncate">{stat.changeLabel}</span>
+          {stat.sparkline.map((pct, idx) => {
+            const clamped = Math.max(30, Math.min(95, pct))
+            const isRecent = idx >= 2
+            return (
+              <span
+                key={idx}
+                style={{ height: `${clamped}%` }}
+                className={`w-[6px] rounded-sm ${
+                  isRecent ? 'bg-[#e8822a]' : 'bg-[#e8822a]/40'
+                }`}
+              />
+            )
+          })}
+        </div>
+      </div>
+
+      {/* Bottom: #2a2a2a separator + info icon + change text */}
+      <div className="pt-2.5 border-t border-[#2a2a2a] flex items-center gap-1.5 min-w-0 h-7">
+        <Info className="h-3.5 w-3.5 text-[#8a8a8a] shrink-0" aria-hidden="true" />
+        <span className={`text-xs font-medium truncate ${changeColor}`}>
+          {stat.changeLabel}
         </span>
       </div>
     </article>
@@ -59,17 +68,25 @@ export function StatCardSkeleton({ label = 'Loading metric' }: StatCardSkeletonP
     <div
       role="status"
       aria-label={label}
-      className="h-36 rounded-xl bg-white border border-slate-200 p-4 xl:p-5 shadow-xs flex flex-col justify-between min-w-0 animate-pulse"
+      className="h-[146px] rounded-xl bg-[#222222] border border-[#2a2a2a] p-4 flex flex-col justify-between min-w-0 animate-pulse"
     >
-      <div className="flex items-center justify-between gap-2 h-6">
-        <div className="h-4 w-28 rounded bg-slate-200" />
-        <div className="h-8 w-8 rounded-lg bg-slate-100 shrink-0" />
+      <div className="h-3.5 w-24 rounded bg-[#2a2a2a]" />
+
+      <div className="flex items-end justify-between gap-3 h-10">
+        <div className="h-7 w-16 rounded bg-[#2a2a2a]" />
+        <div className="h-10 flex items-end gap-[2px]">
+          {[40, 55, 65, 80, 90].map((h, i) => (
+            <span
+              key={i}
+              style={{ height: `${h}%` }}
+              className="w-[6px] rounded-sm bg-[#2a2a2a]"
+            />
+          ))}
+        </div>
       </div>
 
-      <div className="h-8 w-20 rounded bg-slate-200" />
-
-      <div className="h-6 flex items-center">
-        <div className="h-5 w-32 rounded-full bg-slate-100" />
+      <div className="pt-2.5 border-t border-[#2a2a2a] h-7 flex items-center">
+        <div className="h-3.5 w-28 rounded bg-[#2a2a2a]" />
       </div>
     </div>
   )

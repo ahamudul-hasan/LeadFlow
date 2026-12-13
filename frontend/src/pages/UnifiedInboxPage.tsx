@@ -93,17 +93,16 @@ export function UnifiedInboxPage({
         <EmptyState title="No conversations yet" description="Incoming enquiries will appear here." />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* Left: Conversation List */}
           <section
             aria-label="Conversation list"
-            className="lg:col-span-3 rounded-xl border border-slate-200 bg-white overflow-hidden"
+            className="lg:col-span-3 rounded-xl border border-[#2a2a2a] bg-[#222222] overflow-hidden"
           >
-            <div className="px-4 py-3 border-b border-slate-200 bg-slate-50">
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+            <div className="px-4 py-3 border-b border-[#2a2a2a]">
+              <h2 className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a]">
                 Conversations ({conversations.length})
               </h2>
             </div>
-            <ul className="divide-y divide-slate-100 max-h-[640px] overflow-y-auto">
+            <ul className="divide-y divide-[#2a2a2a] max-h-[640px] overflow-y-auto">
               {conversations.map((conv) => {
                 const lead = leads.find((l) => l.id === conv.leadId)
                 const isSelected = conv.id === selectedConv.id
@@ -116,22 +115,26 @@ export function UnifiedInboxPage({
                         setEditingDraftText(null)
                         setSelectedFeedback(null)
                       }}
-                      className={`w-full text-left p-3.5 space-y-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-600 ${
-                        isSelected ? 'bg-indigo-50/70' : 'hover:bg-slate-50'
+                      className={`w-full text-left p-3.5 space-y-1.5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#e8822a] ${
+                        isSelected ? 'bg-[#e8822a]/15' : 'hover:bg-[#2a2a2a]/60'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-slate-900 truncate bangla-prose">
+                        <span
+                          className={`text-sm font-medium truncate bangla-prose ${
+                            isSelected ? 'text-[#e8822a]' : 'text-white'
+                          }`}
+                        >
                           {lead?.name ?? 'Unknown Contact'}
                         </span>
-                        <span className="text-[11px] font-medium text-slate-500 shrink-0">
+                        <span className="text-[11px] font-medium text-[#8a8a8a] shrink-0">
                           {conv.language}
                         </span>
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5">
                         <ChannelBadge channel={conv.channel} />
                         {conv.needsHumanReview && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[11px] font-medium text-amber-800">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#fbbf24]/10 border border-[#fbbf24]/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#fbbf24]">
                             <AlertTriangle className="h-3 w-3" aria-hidden="true" />
                             Review
                           </span>
@@ -144,16 +147,15 @@ export function UnifiedInboxPage({
             </ul>
           </section>
 
-          {/* Middle: Conversation Thread & AI Reply Assistant */}
           <section aria-label="Conversation thread" className="lg:col-span-5 space-y-4">
             {selectedConv.needsHumanReview && selectedConv.reviewReasons.length > 0 && (
               <div
                 role="status"
-                className="rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-950 flex items-start gap-2.5"
+                className="rounded-xl border border-[#fbbf24]/30 bg-[#fbbf24]/10 p-3.5 text-xs text-amber-100 flex items-start gap-2.5"
               >
-                <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+                <AlertTriangle className="h-4 w-4 text-[#fbbf24] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold">Human review required</p>
+                  <p className="font-semibold text-[#fbbf24]">Human review required</p>
                   <p>{selectedConv.reviewReasons.join(' · ')}</p>
                 </div>
               </div>
@@ -171,13 +173,13 @@ export function UnifiedInboxPage({
             </div>
 
             {latestRun && (
-              <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
+              <div className="rounded-xl border border-[#2a2a2a] bg-[#222222] p-4 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <AIBadge label="AI Extraction Summary" />
                     <ConfidenceIndicator level={latestRun.confidence} />
                   </div>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-[11px] text-[#8a8a8a]">
                     {latestRun.modelName} · {latestRun.promptVersion}
                   </span>
                 </div>
@@ -192,7 +194,7 @@ export function UnifiedInboxPage({
             )}
 
             {activeDraft ? (
-              <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+              <div className="rounded-xl border border-[#2a2a2a] bg-[#222222] p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <AIBadge label="AI Reply Draft" />
@@ -205,9 +207,9 @@ export function UnifiedInboxPage({
                         onRegenerateDraft(activeDraft.id)
                         setEditingDraftText(null)
                       }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] text-xs font-medium text-gray-200 hover:text-white"
                     >
-                      <RefreshCw className="h-3 w-3" aria-hidden="true" />
+                      <RefreshCw className="h-3 w-3 text-[#e8822a]" aria-hidden="true" />
                       Regenerate
                     </button>
                   )}
@@ -218,7 +220,10 @@ export function UnifiedInboxPage({
                 )}
 
                 <div>
-                  <label htmlFor="inbox-draft-editor" className="block text-xs font-medium text-slate-700 mb-1">
+                  <label
+                    htmlFor="inbox-draft-editor"
+                    className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a] mb-1.5"
+                  >
                     Reply draft ({activeDraft.language})
                   </label>
                   <textarea
@@ -226,7 +231,7 @@ export function UnifiedInboxPage({
                     rows={4}
                     value={draftTextValue}
                     onChange={(e) => setEditingDraftText(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 p-3 text-sm text-slate-900 bangla-prose focus:border-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                    className="w-full rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] p-3 text-sm text-white bangla-prose focus:border-[#e8822a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
                   />
                 </div>
 
@@ -252,7 +257,6 @@ export function UnifiedInboxPage({
             )}
           </section>
 
-          {/* Right: Customer & Score Details */}
           <div className="lg:col-span-4">
             {selectedLead && (
               <CustomerDetailsPanel

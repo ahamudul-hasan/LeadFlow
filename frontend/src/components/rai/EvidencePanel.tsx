@@ -14,18 +14,18 @@ export function EvidencePanel({
   return (
     <section
       aria-label={title}
-      className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3"
+      className="rounded-xl border border-[#2a2a2a] bg-[#1a1a1a] p-4 space-y-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-700 flex items-center gap-1.5">
-          <BookOpen className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
+        <h3 className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a] flex items-center gap-1.5">
+          <BookOpen className="h-3.5 w-3.5 text-[#e8822a]" aria-hidden="true" />
           <span>{title}</span>
         </h3>
         <AIBadge label={`${chunks.length} source${chunks.length === 1 ? '' : 's'}`} compact />
       </div>
 
       {chunks.length === 0 ? (
-        <p className="text-xs text-slate-600">
+        <p className="text-xs text-[#9ca3af]">
           No approved knowledge-base passages met the relevance threshold for this draft.
         </p>
       ) : (
@@ -33,18 +33,18 @@ export function EvidencePanel({
           {chunks.map((chunk) => (
             <li
               key={chunk.id}
-              className="rounded-lg border border-slate-200 bg-white p-3 space-y-1.5"
+              className="rounded-lg border border-[#2a2a2a] bg-[#222222] p-3 space-y-1.5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-medium text-slate-900 flex items-center gap-1.5 min-w-0">
-                  <FileText className="h-3.5 w-3.5 text-slate-400 shrink-0" aria-hidden="true" />
+                <span className="font-medium text-white flex items-center gap-1.5 min-w-0">
+                  <FileText className="h-3.5 w-3.5 text-[#e8822a] shrink-0" aria-hidden="true" />
                   <span className="truncate">{chunk.documentTitle}</span>
                 </span>
-                <span className="text-[11px] text-slate-500 shrink-0">
+                <span className="text-[11px] text-[#9ca3af] shrink-0">
                   v{chunk.version} · p.{chunk.page} · {Math.round(chunk.relevanceScore * 100)}% match
                 </span>
               </div>
-              <p className="text-xs text-slate-700 bangla-prose">&ldquo;{chunk.text}&rdquo;</p>
+              <p className="text-xs text-gray-300 bangla-prose">&ldquo;{chunk.text}&rdquo;</p>
             </li>
           ))}
         </ul>

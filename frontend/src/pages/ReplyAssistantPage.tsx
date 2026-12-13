@@ -65,16 +65,17 @@ export function ReplyAssistantPage({
         <EmptyState title="No reply drafts in queue" description="All drafts have been cleared." />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-          <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-            <div className="px-4 py-3 border-b border-slate-200 bg-slate-50">
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+          <div className="rounded-xl border border-[#2a2a2a] bg-[#222222] overflow-hidden">
+            <div className="px-4 py-3 border-b border-[#2a2a2a]">
+              <h2 className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a]">
                 Draft Queue ({drafts.length})
               </h2>
             </div>
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-[#2a2a2a]">
               {drafts.map((draft) => {
                 const dConv = conversations.find((c) => c.id === draft.conversationId)
                 const dLead = dConv ? leads.find((l) => l.id === dConv.leadId) : null
+                const isSelected = draft.id === activeDraft.id
                 return (
                   <li key={draft.id}>
                     <button
@@ -84,19 +85,19 @@ export function ReplyAssistantPage({
                         setEditedText(null)
                         setFeedbackCode(null)
                       }}
-                      className={`w-full text-left p-3.5 space-y-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-600 ${
-                        draft.id === activeDraft.id ? 'bg-indigo-50/70' : 'hover:bg-slate-50'
+                      className={`w-full text-left p-3.5 space-y-1 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#e8822a] ${
+                        isSelected ? 'bg-[#e8822a]/15' : 'hover:bg-[#2a2a2a]/60'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-slate-900 truncate">
+                        <span className={`text-sm font-medium truncate ${isSelected ? 'text-[#e8822a]' : 'text-white'}`}>
                           {dLead?.name ?? 'Unknown'}
                         </span>
-                        <span className="text-[11px] font-medium text-slate-500">
+                        <span className="text-[11px] font-medium text-[#8a8a8a]">
                           {draft.language}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-600 truncate">
+                      <p className="text-xs text-[#9ca3af] truncate">
                         Status: {draft.approvalStatus.replace('_', ' ')}
                       </p>
                     </button>
@@ -108,7 +109,7 @@ export function ReplyAssistantPage({
 
           <div className="lg:col-span-2 space-y-4">
             <div className="space-y-2">
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <h2 className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a]">
                 Customer Message ({lead?.name ?? 'Contact'})
               </h2>
               <MessageBubble
@@ -118,7 +119,7 @@ export function ReplyAssistantPage({
               />
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+            <div className="rounded-xl border border-[#2a2a2a] bg-[#222222] p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <AIBadge label={`Generated Draft (${activeDraft.language})`} />
@@ -131,9 +132,9 @@ export function ReplyAssistantPage({
                       onRegenerateDraft(activeDraft.id)
                       setEditedText(null)
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] text-xs font-medium text-gray-200 hover:text-white"
                   >
-                    <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <RefreshCw className="h-3.5 w-3.5 text-[#e8822a]" aria-hidden="true" />
                     Regenerate
                   </button>
                 )}
@@ -142,7 +143,10 @@ export function ReplyAssistantPage({
               {activeDraft.abstained && <AbstentionNotice reason={activeDraft.abstentionReason} />}
 
               <div>
-                <label htmlFor="assistant-draft-box" className="block text-xs font-medium text-slate-700 mb-1">
+                <label
+                  htmlFor="assistant-draft-box"
+                  className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a] mb-1.5"
+                >
                   Editable reply text
                 </label>
                 <textarea
@@ -150,7 +154,7 @@ export function ReplyAssistantPage({
                   rows={4}
                   value={editedText ?? activeDraft.draftText}
                   onChange={(e) => setEditedText(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 p-3 text-sm text-slate-900 bangla-prose focus:border-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                  className="w-full rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] p-3 text-sm text-white bangla-prose focus:border-[#e8822a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
                 />
               </div>
 

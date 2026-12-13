@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   BookOpen,
   CalendarClock,
@@ -30,16 +30,6 @@ import {
 } from './pages'
 import type { NavItem, UserProfile } from './types/layout'
 
-const SIDEBAR_STORAGE_KEY = 'leadflow.sidebar.collapsed'
-
-function readInitialCollapsed(): boolean {
-  try {
-    return window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === 'true'
-  } catch {
-    return false
-  }
-}
-
 function getInitials(name: string): string {
   return name
     .split(' ')
@@ -51,20 +41,11 @@ function getInitials(name: string): string {
 
 export function App() {
   const store = useCrmMockStore()
-  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(readInitialCollapsed)
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState<boolean>(false)
   const [activeNavId, setActiveNavId] = useState<string>('dashboard')
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [dashboardLoading, setDashboardLoading] = useState<boolean>(false)
   const hamburgerRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(SIDEBAR_STORAGE_KEY, String(sidebarCollapsed))
-    } catch {
-      // Ignore storage errors in restricted environments
-    }
-  }, [sidebarCollapsed])
 
   if (!store.currentUser) {
     return <LoginPage onLogin={store.login} />
@@ -76,33 +57,45 @@ export function App() {
   const dueFollowUpsCount = store.followUps.filter((f) => f.status === 'due').length
 
   const navItems: NavItem[] = [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'dashboard', label: 'Overview', group: 'Main Menu', icon: LayoutDashboard },
     {
       id: 'inbox',
       label: 'Unified Inbox',
+      group: 'Main Menu',
       icon: Inbox,
       badgeCount: store.conversations.filter((c) => c.needsHumanReview).length,
     },
-    { id: 'reply-assistant', label: 'AI Reply Assistant', icon: MessageSquareText, badgeCount: pendingDraftCount },
-    { id: 'pipeline', label: 'Lead Pipeline', icon: Kanban },
-    { id: 'leads', label: 'Leads Table', icon: Users },
-    { id: 'follow-ups', label: 'Follow-ups', icon: CalendarClock, badgeCount: dueFollowUpsCount },
-    { id: 'knowledge-base', label: 'Knowledge Base', icon: BookOpen },
-    { id: 'reports', label: 'Reports', icon: LineChart },
-    { id: 'ai-quality', label: 'AI Quality', icon: ShieldCheck },
-    { id: 'settings', label: 'Settings & Logs', icon: Settings },
+    {
+      id: 'reply-assistant',
+      label: 'AI Reply Assistant',
+      group: 'Main Menu',
+      icon: MessageSquareText,
+      badgeCount: pendingDraftCount,
+    },
+    { id: 'pipeline', label: 'Lead Pipeline', group: 'Leads & Pipeline', icon: Kanban },
+    { id: 'leads', label: 'Leads Table', group: 'Leads & Pipeline', icon: Users },
+    {
+      id: 'follow-ups',
+      label: 'Follow-ups',
+      group: 'Leads & Pipeline',
+      icon: CalendarClock,
+      badgeCount: dueFollowUpsCount,
+    },
+    { id: 'knowledge-base', label: 'Knowledge Base', group: 'Knowledge & AI', icon: BookOpen },
+    { id: 'reports', label: 'Reports', group: 'Knowledge & AI', icon: LineChart },
+    { id: 'ai-quality', label: 'AI Quality', group: 'Knowledge & AI', icon: ShieldCheck },
+    { id: 'settings', label: 'Settings & Logs', group: 'Knowledge & AI', icon: Settings },
   ]
+
+  const activeItem = navItems.find((i) => i.id === activeNavId) ?? navItems[0]
 
   const headerUser: UserProfile = {
     name: store.currentUser.name,
     role: store.currentUser.role === 'admin' ? 'Admin' : 'Staff',
     initials: getInitials(store.currentUser.name),
     email: store.currentUser.email,
+    planLabel: 'Pro Plan',
   }
-
-  const gridColumnsClass = sidebarCollapsed
-    ? 'md:grid-cols-[4.5rem_minmax(0,1fr)]'
-    : 'md:grid-cols-[4.5rem_minmax(0,1fr)] lg:grid-cols-[15.5rem_minmax(0,1fr)]'
 
   const filteredLeads = searchQuery.trim()
     ? store.leads.filter((lead) => {
@@ -116,21 +109,19 @@ export function App() {
     : store.leads
 
   return (
-    <div
-      className={`min-h-screen w-full overflow-x-hidden bg-slate-50 text-slate-900 grid grid-cols-1 grid-rows-[4rem_1fr] ${gridColumnsClass}`}
-    >
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#1a1a1a] text-[#9ca3af] grid grid-cols-1 grid-rows-[3.5rem_1fr] lg:grid-cols-[14rem_minmax(0,1fr)]">
       <Sidebar
         items={navItems}
         activeId={activeNavId}
         onSelect={setActiveNavId}
-        collapsed={sidebarCollapsed}
-        onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
         mobileOpen={mobileDrawerOpen}
         onCloseMobile={() => setMobileDrawerOpen(false)}
         returnFocusRef={hamburgerRef}
+        user={headerUser}
       />
 
       <TopHeader
+        activeLabel={activeItem.label}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         onOpenMobileMenu={() => setMobileDrawerOpen(true)}
@@ -139,18 +130,21 @@ export function App() {
         user={headerUser}
         onSwitchRole={store.switchDemoRole}
         onLogout={store.logout}
+        onOpenAuditLogs={() => setActiveNavId('settings')}
+        onOpenAIQuality={() => setActiveNavId('ai-quality')}
       />
 
-      <main className="min-w-0 p-4 sm:p-6 lg:p-8">
+      <main className="min-w-0 p-4 sm:p-6">
         <div className="max-w-7xl mx-auto">
           {activeNavId === 'dashboard' && (
             <DashboardPage
               leads={filteredLeads}
               followUps={store.followUps}
-              auditLogs={store.auditLogs}
               isLoading={dashboardLoading}
               onToggleLoading={() => setDashboardLoading((prev) => !prev)}
               onOpenInbox={() => setActiveNavId('inbox')}
+              onOpenAIQuality={() => setActiveNavId('ai-quality')}
+              onAddLead={store.addLead}
             />
           )}
 

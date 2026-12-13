@@ -20,7 +20,9 @@ const FEEDBACK_BUTTONS: Array<{
 export function ReviewerFeedback({ selectedReason = null, onSubmitFeedback }: ReviewerFeedbackProps) {
   return (
     <div className="flex flex-wrap items-center gap-2" role="group" aria-label="AI output feedback">
-      <span className="text-xs font-medium text-slate-500 mr-1">Rate AI output:</span>
+      <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a] mr-1">
+        Rate AI:
+      </span>
       {FEEDBACK_BUTTONS.map((item) => {
         const Icon = item.icon
         const isSelected = selectedReason === item.reasonCode
@@ -30,10 +32,10 @@ export function ReviewerFeedback({ selectedReason = null, onSubmitFeedback }: Re
             type="button"
             aria-pressed={isSelected}
             onClick={() => onSubmitFeedback(item.reasonCode)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-1 ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a] ${
               isSelected
-                ? 'bg-indigo-50 border-indigo-300 text-indigo-700'
-                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                ? 'bg-[#e8822a]/15 border-[#e8822a]/40 text-[#e8822a]'
+                : 'bg-[#2a2a2a] border-[#3a3a3a] text-[#9ca3af] hover:text-white hover:border-[#4a4a4a]'
             }`}
           >
             <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

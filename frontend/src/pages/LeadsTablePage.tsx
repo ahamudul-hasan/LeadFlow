@@ -54,8 +54,8 @@ export function LeadsTablePage({ leads, onAddLead, onMoveStage }: LeadsTablePage
       header: 'Lead',
       render: (lead) => (
         <div>
-          <p className="font-medium text-slate-900 bangla-prose">{lead.name ?? 'Unknown Contact'}</p>
-          <p className="text-xs text-slate-500">{lead.phone ?? lead.email ?? 'No contact yet'}</p>
+          <p className="font-medium text-white bangla-prose">{lead.name ?? 'Unknown Contact'}</p>
+          <p className="text-xs text-[#8a8a8a]">{lead.phone ?? lead.email ?? 'No contact yet'}</p>
         </div>
       ),
     },
@@ -67,7 +67,9 @@ export function LeadsTablePage({ leads, onAddLead, onMoveStage }: LeadsTablePage
     {
       key: 'interest',
       header: 'Interest',
-      render: (lead) => <span>{lead.interest ?? lead.intent.replace('_', ' ')}</span>,
+      render: (lead) => (
+        <span className="text-gray-200">{lead.interest ?? lead.intent.replace('_', ' ')}</span>
+      ),
     },
     {
       key: 'status',
@@ -79,7 +81,7 @@ export function LeadsTablePage({ leads, onAddLead, onMoveStage }: LeadsTablePage
             aria-label={`Change status for ${lead.name ?? 'lead'}`}
             value={lead.status}
             onChange={(e) => onMoveStage(lead.id, e.target.value as LeadStatus)}
-            className="h-7 rounded border border-slate-200 bg-white px-1.5 text-xs text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+            className="h-7 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] px-1.5 text-xs text-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
           >
             {(['New', 'Contacted', 'Interested', 'Paid', 'Lost'] as const).map((s) => (
               <option key={s} value={s}>
@@ -99,7 +101,7 @@ export function LeadsTablePage({ leads, onAddLead, onMoveStage }: LeadsTablePage
       key: 'lastContact',
       header: 'Last Contact',
       render: (lead) => (
-        <span className="text-xs text-slate-600">
+        <span className="text-xs text-[#9ca3af]">
           {lead.lastContactAt ? lead.lastContactAt.slice(0, 10) : 'Pending'}
         </span>
       ),
@@ -115,7 +117,7 @@ export function LeadsTablePage({ leads, onAddLead, onMoveStage }: LeadsTablePage
           <button
             type="button"
             onClick={() => setAddOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 text-xs font-medium text-white hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#e8822a] text-xs font-semibold text-[#1a1a1a] hover:bg-[#e8822a]/90 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Add Lead
@@ -147,9 +149,9 @@ export function LeadsTablePage({ leads, onAddLead, onMoveStage }: LeadsTablePage
           <button
             type="button"
             onClick={() => setSortBy((prev) => (prev === 'priority' ? 'name' : 'priority'))}
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] text-xs font-medium text-gray-200 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
           >
-            <ArrowUpDown className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUpDown className="h-3.5 w-3.5 text-[#e8822a]" aria-hidden="true" />
             Sort: {sortBy === 'priority' ? 'Priority' : 'Name'}
           </button>
         }
@@ -171,21 +173,21 @@ export function LeadsTablePage({ leads, onAddLead, onMoveStage }: LeadsTablePage
 
       {addOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70"
           role="dialog"
           aria-modal="true"
           aria-labelledby="add-lead-title"
         >
-          <div className="w-full max-w-md rounded-xl bg-white border border-slate-200 shadow-xl p-5 space-y-4">
+          <div className="w-full max-w-md rounded-xl bg-[#222222] border border-[#3a3a3a] p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 id="add-lead-title" className="text-base font-semibold text-slate-900">
+              <h2 id="add-lead-title" className="text-base font-semibold text-white">
                 Add New Lead
               </h2>
               <button
                 type="button"
                 onClick={() => setAddOpen(false)}
                 aria-label="Close add lead modal"
-                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100"
+                className="p-1.5 rounded-lg text-[#9ca3af] hover:bg-[#2a2a2a] hover:text-white"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -201,7 +203,7 @@ export function LeadsTablePage({ leads, onAddLead, onMoveStage }: LeadsTablePage
               className="space-y-3"
             >
               <div>
-                <label htmlFor="new-lead-name" className="block text-xs font-medium text-slate-700 mb-1">
+                <label htmlFor="new-lead-name" className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a] mb-1">
                   Name
                 </label>
                 <input
@@ -209,12 +211,12 @@ export function LeadsTablePage({ leads, onAddLead, onMoveStage }: LeadsTablePage
                   required
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  className="w-full h-9 rounded-lg border border-slate-300 px-3 text-sm"
+                  className="w-full h-9 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] px-3 text-sm text-white"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="new-lead-phone" className="block text-xs font-medium text-slate-700 mb-1">
+                  <label htmlFor="new-lead-phone" className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a] mb-1">
                     Phone
                   </label>
                   <input
@@ -222,18 +224,18 @@ export function LeadsTablePage({ leads, onAddLead, onMoveStage }: LeadsTablePage
                     value={form.phone}
                     onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
                     placeholder="01711000099"
-                    className="w-full h-9 rounded-lg border border-slate-300 px-3 text-sm"
+                    className="w-full h-9 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] px-3 text-sm text-white"
                   />
                 </div>
                 <div>
-                  <label htmlFor="new-lead-source" className="block text-xs font-medium text-slate-700 mb-1">
+                  <label htmlFor="new-lead-source" className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a] mb-1">
                     Channel
                   </label>
                   <select
                     id="new-lead-source"
                     value={form.source}
                     onChange={(e) => setForm((f) => ({ ...f, source: e.target.value as ChannelType }))}
-                    className="w-full h-9 rounded-lg border border-slate-300 px-2.5 text-sm bg-white"
+                    className="w-full h-9 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] px-2.5 text-sm text-white"
                   >
                     {(['WhatsApp', 'Facebook Messenger', 'Website', 'Phone'] as const).map((ch) => (
                       <option key={ch} value={ch}>
@@ -244,7 +246,7 @@ export function LeadsTablePage({ leads, onAddLead, onMoveStage }: LeadsTablePage
                 </div>
               </div>
               <div>
-                <label htmlFor="new-lead-interest" className="block text-xs font-medium text-slate-700 mb-1">
+                <label htmlFor="new-lead-interest" className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a] mb-1">
                   Program Interest
                 </label>
                 <input
@@ -252,20 +254,20 @@ export function LeadsTablePage({ leads, onAddLead, onMoveStage }: LeadsTablePage
                   value={form.interest}
                   onChange={(e) => setForm((f) => ({ ...f, interest: e.target.value }))}
                   placeholder="3-day AI Bootcamp / AI Fellowship"
-                  className="w-full h-9 rounded-lg border border-slate-300 px-3 text-sm"
+                  className="w-full h-9 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] px-3 text-sm text-white"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setAddOpen(false)}
-                  className="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-700"
+                  className="px-3.5 py-2 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] text-xs font-medium text-[#9ca3af] hover:text-white"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-3.5 py-2 rounded-lg bg-indigo-600 text-xs font-medium text-white hover:bg-indigo-700"
+                  className="px-3.5 py-2 rounded-lg bg-[#e8822a] text-xs font-semibold text-[#1a1a1a] hover:bg-[#e8822a]/90"
                 >
                   Save Lead
                 </button>
