@@ -20,6 +20,8 @@ class Config:
     ENV_NAME = os.getenv("FLASK_ENV", "development")
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-change-me")
+    AUTH_TOKEN_TTL_SECONDS = int(os.getenv("AUTH_TOKEN_TTL_SECONDS", "86400"))
+    RATE_LIMIT_ENABLED = os.getenv("RATE_LIMIT_ENABLED", "true").lower() == "true"
     SQLALCHEMY_DATABASE_URI = _sqlalchemy_uri(os.getenv("DATABASE_URL", ""))
     DIRECT_DATABASE_URL = os.getenv("DIRECT_DATABASE_URL", "")
     DIRECT_SQLALCHEMY_DATABASE_URI = _sqlalchemy_uri(DIRECT_DATABASE_URL) if DIRECT_DATABASE_URL else SQLALCHEMY_DATABASE_URI
