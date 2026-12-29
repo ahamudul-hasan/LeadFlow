@@ -22,6 +22,8 @@ def create_app(config_class: type[Config] = Config) -> Flask:
     )
 
     if app.config.get("SQLALCHEMY_DATABASE_URI"):
+        from app import models  # noqa: F401 — ensure all models register with SQLAlchemy metadata
+
         db.init_app(app)
         migrate.init_app(app, db)
 
