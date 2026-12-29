@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./docs/assets/leadflow-hero.jpg" alt="AI LeadFlow CRM — Responsible AI Enterprise Platform" width="100%" />
+<img src="./docs/assets/leadflow-storybook-banner.jpg" alt="AI LeadFlow CRM — Storybook Editorial Banner" width="100%" />
 
 # AI LeadFlow CRM
 
