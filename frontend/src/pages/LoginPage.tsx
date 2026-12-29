@@ -2,15 +2,17 @@ import { useState } from 'react'
 import { AlertTriangle, Lock, Mail, ShieldCheck, Sparkles } from 'lucide-react'
 
 export interface LoginPageProps {
-  onLogin: (email: string) => { ok: boolean; error?: string }
+  onLogin: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>
+  onUseMockDemo?: () => void
 }
 
-export function LoginPage({ onLogin }: LoginPageProps) {
+export function LoginPage({ onLogin, onUseMockDemo }: LoginPageProps) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [submitting, setSubmitting] = useState(false)
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
     if (!email.trim() || !email.includes('@')) {
       setError('Please enter a valid work email address.')
@@ -20,7 +22,10 @@ export function LoginPage({ onLogin }: LoginPageProps) {
       setError('Password must be at least 6 characters.')
       return
     }
-    const res = onLogin(email)
+    setSubmitting(true)
+    setError(null)
+    const res = await onLogin(email, password)
+    setSubmitting(false)
     if (!res.ok) {
       setError(res.error ?? 'Invalid credentials.')
     }
@@ -35,7 +40,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
           </div>
           <h1 className="text-2xl font-semibold text-white">Sign in to AI LeadFlow CRM</h1>
           <p className="text-xs text-[#9ca3af]">
-            Phase 1 Mock Workspace · Role-based access preview (Admin &amp; Staff)
+            Connected to Flask API &amp; Neon PostgreSQL · Role-based access (Admin &amp; Staff)
           </p>
         </div>
 
@@ -98,23 +103,24 @@ export function LoginPage({ onLogin }: LoginPageProps) {
 
           <button
             type="submit"
-            className="w-full h-10 rounded-lg bg-[#e8822a] text-sm font-semibold text-[#1a1a1a] hover:bg-[#e8822a]/90 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
+            disabled={submitting}
+            className="w-full h-10 rounded-lg bg-[#e8822a] text-sm font-semibold text-[#1a1a1a] hover:bg-[#e8822a]/90 disabled:opacity-60 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
           >
-            Sign In
+            {submitting ? 'Signing In...' : 'Sign In'}
           </button>
         </form>
 
-        <div className="border-t border-[#2a2a2a] pt-4 space-y-2">
+        <div className="border-t border-[#2a2a2a] pt-4 space-y-2.5">
           <p className="text-[11px] font-medium text-[#9ca3af] flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5 text-[#e8822a]" aria-hidden="true" />
-            Quick fill demo accounts:
+            Quick fill seeded dev accounts:
           </p>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => {
                 setEmail('tariqul.admin@leadflow.local')
-                setPassword('demo1234')
+                setPassword('AdminPass123!')
                 setError(null)
               }}
               className="px-2.5 py-1.5 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] text-xs font-medium text-gray-200 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
@@ -125,7 +131,7 @@ export function LoginPage({ onLogin }: LoginPageProps) {
               type="button"
               onClick={() => {
                 setEmail('nadia.rahman@leadflow.local')
-                setPassword('demo1234')
+                setPassword('StaffPass123!')
                 setError(null)
               }}
               className="px-2.5 py-1.5 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] text-xs font-medium text-gray-200 hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
@@ -133,6 +139,15 @@ export function LoginPage({ onLogin }: LoginPageProps) {
               Fill Staff
             </button>
           </div>
+          {onUseMockDemo && (
+            <button
+              type="button"
+              onClick={onUseMockDemo}
+              className="w-full py-1.5 rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] text-xs font-medium text-[#9ca3af] hover:text-white transition-colors duration-200"
+            >
+              Offline Mock Preview (no Flask server needed)
+            </button>
+          )}
         </div>
       </main>
     </div>

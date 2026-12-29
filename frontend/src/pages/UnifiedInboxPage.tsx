@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AlertTriangle, RefreshCw } from 'lucide-react'
+import { AlertTriangle, RefreshCw, Send } from 'lucide-react'
 import {
   AIBadge,
   AbstentionNotice,
@@ -21,6 +21,7 @@ import type {
   AIRun,
   Conversation,
   FeedbackReasonCode,
+  LanguageType,
   Lead,
   Message,
   ReplyDraft,
@@ -34,6 +35,7 @@ export interface UnifiedInboxPageProps {
   messages: Message[]
   drafts: ReplyDraft[]
   aiRuns: AIRun[]
+  onSendManualMessage?: (conversationId: string, text: string, language: LanguageType) => void
   onEditDraft: (draftId: string, text: string) => void
   onRegenerateDraft: (draftId: string) => void
   onApproveDraft: (draftId: string) => void
@@ -60,6 +62,7 @@ export function UnifiedInboxPage({
   messages,
   drafts,
   aiRuns,
+  onSendManualMessage,
   onEditDraft,
   onRegenerateDraft,
   onApproveDraft,
@@ -70,6 +73,7 @@ export function UnifiedInboxPage({
 }: UnifiedInboxPageProps) {
   const [selectedConvId, setSelectedConvId] = useState<string>(conversations[0]?.id ?? '')
   const [editingDraftText, setEditingDraftText] = useState<string | null>(null)
+  const [manualText, setManualText] = useState('')
   const [selectedFeedback, setSelectedFeedback] = useState<FeedbackReasonCode | null>(null)
   const [overrideMode, setOverrideMode] = useState<'score' | 'interest' | null>(null)
 
@@ -251,9 +255,44 @@ export function UnifiedInboxPage({
               </div>
             ) : (
               <EmptyState
-                title="No AI draft generated"
-                description="This conversation is held for direct manual handling by staff."
+                title="No AI draft generated yet"
+                description="Live AI drafting connects in Phases 4–8. You can send a manual staff reply below."
               />
+            )}
+
+            {onSendManualMessage && (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  if (!manualText.trim()) return
+                  onSendManualMessage(selectedConv.id, manualText, selectedConv.language)
+                  setManualText('')
+                }}
+                className="rounded-xl border border-[#2a2a2a] bg-[#222222] p-4 space-y-2.5"
+              >
+                <label
+                  htmlFor="manual-staff-reply"
+                  className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#8a8a8a]"
+                >
+                  Manual Staff Note / Reply
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    id="manual-staff-reply"
+                    value={manualText}
+                    onChange={(e) => setManualText(e.target.value)}
+                    placeholder="Write a manual staff note or reply..."
+                    className="flex-1 h-9 rounded-lg border border-[#3a3a3a] bg-[#2a2a2a] px-3 text-sm text-white placeholder:text-[#666666] focus:border-[#e8822a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8822a]"
+                  />
+                  <button
+                    type="submit"
+                    className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg bg-[#e8822a] text-xs font-semibold text-[#1a1a1a] hover:bg-[#e8822a]/90 shrink-0"
+                  >
+                    <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                    Send
+                  </button>
+                </div>
+              </form>
             )}
           </section>
 

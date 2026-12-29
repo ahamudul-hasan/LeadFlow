@@ -30,6 +30,14 @@ def create_app(config_class: type[Config] = Config) -> Flask:
     register_blueprints(app)
     register_error_handlers(app)
 
+    @app.cli.command("seed-dev")
+    def seed_dev_command():
+        """Seed synthetic development users and CRM records when database is empty."""
+        from app.services.seed import seed_synthetic_dev_data
+
+        created = seed_synthetic_dev_data()
+        print("Seeded synthetic dev data." if created else "Database already populated; skipped.")
+
     @app.before_request
     def _start_request_tracking():
         g.request_id = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12]

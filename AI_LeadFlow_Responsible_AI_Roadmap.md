@@ -421,11 +421,11 @@ Replace mock data on the **core CRM pages** first. Pages that depend on features
 
 ### ✅ Responsible AI Gate 2
 
-- [ ] Every state-changing action writes an audit log with user and timestamp. **[A]**
-- [ ] A staff user cannot access admin functions or restricted fields. **[P] [S]**
-- [ ] `ai_runs` and `reviewer_feedback` tables exist and have a working API. **[A]**
-- [ ] Logs and error messages contain no raw personal data or secrets. **[P]**
-- [ ] Database migrations run from scratch on a clean machine.
+- [x] Every state-changing action writes an audit log with user and timestamp. **[A]**
+- [x] A staff user cannot access admin functions or restricted fields. **[P] [S]**
+- [x] `ai_runs` and `reviewer_feedback` tables exist and have a working API. **[A]**
+- [x] Logs and error messages contain no raw personal data or secrets. **[P]**
+- [x] Database migrations run from scratch on a clean machine.
 
 ---
 

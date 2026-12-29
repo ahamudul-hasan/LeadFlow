@@ -1,8 +1,16 @@
 from __future__ import annotations
 
 from typing import Any
-from app.models.crm import Lead, Message, User
-from app.models.responsible_ai import AuditLog
+from app.models.crm import (
+    Conversation,
+    FollowUp,
+    KnowledgeDocument,
+    Lead,
+    Message,
+    ReplyDraft,
+    User,
+)
+from app.models.responsible_ai import AIRun, AuditLog, ReviewerFeedback
 
 
 def _mask_phone(phone: str | None) -> str | None:
@@ -63,6 +71,20 @@ def serialize_lead(lead: Lead, viewer: User) -> dict[str, Any]:
     }
 
 
+def serialize_conversation(conv: Conversation) -> dict[str, Any]:
+    return {
+        "id": conv.id,
+        "leadId": conv.lead_id,
+        "channel": conv.channel,
+        "externalConversationId": conv.external_conversation_id,
+        "language": conv.language,
+        "needsHumanReview": conv.needs_human_review,
+        "reviewReasons": conv.review_reasons,
+        "createdAt": conv.created_at.isoformat() if conv.created_at else None,
+        "updatedAt": conv.updated_at.isoformat() if conv.updated_at else None,
+    }
+
+
 def serialize_message(message: Message, viewer: User) -> dict[str, Any]:
     """Restrict text_original exclusively to Admin role; Staff see text_redacted only."""
     can_reveal_original = viewer.role == "admin"
@@ -78,6 +100,86 @@ def serialize_message(message: Message, viewer: User) -> dict[str, Any]:
         "processingStatus": message.processing_status,
         "injectionFlagged": message.injection_flagged,
         "piiMaskedTokens": message.pii_masked_tokens,
+    }
+
+
+def serialize_reply_draft(draft: ReplyDraft) -> dict[str, Any]:
+    return {
+        "id": draft.id,
+        "conversationId": draft.conversation_id,
+        "messageId": draft.message_id,
+        "draftText": draft.draft_text,
+        "language": draft.language,
+        "approvalStatus": draft.approval_status,
+        "approvedBy": draft.approved_by,
+        "editedByHuman": draft.edited_by_human,
+        "abstained": draft.abstained,
+        "abstentionReason": draft.abstention_reason,
+        "evidenceChunks": [],
+        "confidence": draft.confidence,
+        "createdAt": draft.created_at.isoformat() if draft.created_at else None,
+    }
+
+
+def serialize_follow_up(fu: FollowUp) -> dict[str, Any]:
+    return {
+        "id": fu.id,
+        "leadId": fu.lead_id,
+        "dueAt": fu.due_at.isoformat() if fu.due_at else None,
+        "status": fu.status,
+        "reason": fu.reason,
+        "followUpCategory": fu.follow_up_category,
+        "suggestedDraft": fu.suggested_draft,
+        "completedAt": fu.completed_at.isoformat() if fu.completed_at else None,
+        "attemptNumber": fu.attempt_number,
+        "maxAttempts": fu.max_attempts,
+    }
+
+
+def serialize_knowledge_document(doc: KnowledgeDocument) -> dict[str, Any]:
+    return {
+        "id": doc.id,
+        "filename": doc.filename,
+        "title": doc.title,
+        "source": doc.source,
+        "version": doc.version,
+        "effectiveDate": doc.effective_date.isoformat() if doc.effective_date else None,
+        "language": doc.language,
+        "processingStatus": doc.processing_status,
+        "chunkCount": doc.chunk_count,
+        "owner": doc.owner,
+        "createdAt": doc.created_at.isoformat() if doc.created_at else None,
+    }
+
+
+def serialize_ai_run(run: AIRun) -> dict[str, Any]:
+    return {
+        "id": run.id,
+        "workflowThreadId": run.workflow_thread_id,
+        "messageId": run.message_id,
+        "task": run.task,
+        "modelName": run.model_name,
+        "promptVersion": run.prompt_version,
+        "inputRedacted": run.input_redacted,
+        "outputJson": run.output_json,
+        "evidenceChunkIds": run.evidence_chunk_ids,
+        "confidence": run.confidence,
+        "abstained": run.abstained,
+        "error": run.error,
+        "createdAt": run.created_at.isoformat() if run.created_at else None,
+    }
+
+
+def serialize_reviewer_feedback(fb: ReviewerFeedback) -> dict[str, Any]:
+    return {
+        "id": fb.id,
+        "aiRunId": fb.ai_run_id,
+        "reviewerId": fb.reviewer_id,
+        "decision": fb.decision,
+        "correctedValue": fb.corrected_value,
+        "reasonCode": fb.reason_code,
+        "comment": fb.comment,
+        "createdAt": fb.created_at.isoformat() if fb.created_at else None,
     }
 
 

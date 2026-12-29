@@ -48,7 +48,7 @@ export function App() {
   const hamburgerRef = useRef<HTMLButtonElement>(null)
 
   if (!store.currentUser) {
-    return <LoginPage onLogin={store.login} />
+    return <LoginPage onLogin={store.login} onUseMockDemo={store.enterMockDemo} />
   }
 
   const pendingDraftCount = store.drafts.filter(
@@ -135,7 +135,16 @@ export function App() {
       />
 
       <main className="min-w-0 p-4 sm:p-6">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto space-y-4">
+          {store.dataSource === 'api' &&
+            ['reply-assistant', 'follow-ups', 'reports', 'ai-quality'].includes(activeNavId) && (
+              <div
+                role="status"
+                className="rounded-xl border border-[#fbbf24]/25 bg-[#fbbf24]/10 px-4 py-2.5 text-xs text-[#fbbf24]"
+              >
+                Live API connected for core CRM pages (Overview, Inbox, Pipeline, Leads, Knowledge Base, Settings &amp; Logs). This AI/Scheduler view completes across Phases 4–10.
+              </div>
+            )}
           {activeNavId === 'dashboard' && (
             <DashboardPage
               leads={filteredLeads}
@@ -156,6 +165,7 @@ export function App() {
               messages={store.messages}
               drafts={store.drafts}
               aiRuns={store.aiRuns}
+              onSendManualMessage={store.sendManualMessage}
               onEditDraft={store.updateDraftText}
               onRegenerateDraft={store.regenerateDraft}
               onApproveDraft={store.approveDraft}

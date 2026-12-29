@@ -36,7 +36,7 @@ describe('LeadFlow Dark Enterprise Dashboard & Phase 1 Journey', () => {
     expect(document.activeElement).toBe(hamburger)
   })
 
-  it('supports login validation, sign out, and sign back in', () => {
+  it('supports login validation, sign out, and sign back in', async () => {
     render(<App />)
 
     fireEvent.click(screen.getByRole('button', { name: /User menu for/i }))
@@ -48,7 +48,7 @@ describe('LeadFlow Dark Enterprise Dashboard & Phase 1 Journey', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Fill Staff' }))
     fireEvent.click(screen.getByRole('button', { name: 'Sign In' }))
-    expect(screen.getByRole('heading', { name: 'Overview' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Overview' })).toBeInTheDocument()
   })
 
   it('navigates across all CRM pages and enforces Responsible AI guardrails', () => {
